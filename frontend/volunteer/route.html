@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Optimized Route | OrphanConnect</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/volunteer.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="dashboard-navbar">
+
+    <div class="navbar-brand-area">
+
+        <a
+            href="../index.html"
+            class="brand-logo"
+        >
+
+            <i class="fa-solid fa-heart"></i>
+
+            OrphanConnect
+
+        </a>
+
+    </div>
+
+
+    <div class="navbar-right">
+
+        <span class="welcome-user">
+
+            <i class="fa-solid fa-handshake-angle"></i>
+
+            Volunteer
+
+        </span>
+
+
+        <button
+            class="logout-btn"
+            id="logoutBtn"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     LAYOUT
+===================================================== -->
+
+<div class="dashboard-layout">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-profile">
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-handshake-angle"></i>
+
+            </div>
+
+
+            <h5>
+                Volunteer
+            </h5>
+
+
+            <span>
+                Pickup Volunteer
+            </span>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-gauge"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="my-pickups.html">
+
+                <i class="fa-solid fa-truck"></i>
+
+                My Pickups
+
+            </a>
+
+
+            <a
+                href="route.html"
+                class="active"
+            >
+
+                <i class="fa-solid fa-route"></i>
+
+                Route
+
+            </a>
+
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN
+    ================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Optimized Route
+                </h1>
+
+
+                <p>
+                    View your pickup locations and
+                    recommended collection order.
+                </p>
+
+            </div>
+
+
+            <button
+                class="btn-primary"
+                id="optimizeRouteBtn"
+            >
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Optimize Route
+
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn btn-outline-secondary mb-3"
+            id="useVolunteerLocationBtn"
+        >
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Use Current Location
+        </button>
+
+
+
+        <!-- =================================================
+             ROUTE SUMMARY
+        ================================================== -->
+
+        <div class="route-summary">
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Pickup Points
+                    </span>
+
+
+                    <h3 id="pickupPointCount">
+                        Loading...
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-road"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Distance
+                    </span>
+
+
+                    <h3 id="totalDistance">
+                        Loading...
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Estimated Time
+                    </span>
+
+
+                    <h3 id="estimatedTime">
+                        Loading...
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Route Efficiency
+                    </span>
+
+
+                    <h3 id="routeEfficiency">
+                        Loading...
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             ROUTE STATUS
+        ================================================== -->
+
+        <div class="route-status-banner">
+
+            <div class="route-status-icon">
+
+                <i class="fa-solid fa-route"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Route Ready
+                </h3>
+
+
+                <p id="routeStatusText">
+                    Loading your assigned pickup route...
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAP
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Pickup Route Map
+                    </h2>
+
+
+                    <p>
+                        Pickup locations and destination.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="routeMap"
+                class="route-map"
+            ></div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             OPTIMIZED ORDER
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Recommended Pickup Order
+                    </h2>
+
+
+                    <p>
+                        Suggested order based on distance
+                        and route efficiency.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="route-stops"
+                id="routeStops"
+            >
+
+
+                <!-- START -->
+
+                <div class="route-stop start-stop">
+
+                    <div class="stop-number">
+
+                        <i class="fa-solid fa-location-crosshairs"></i>
+
+                    </div>
+
+
+                    <div class="stop-content">
+
+                        <span>
+                            START
+                        </span>
+
+
+                        <h3>
+                            Volunteer Location
+                        </h3>
+
+
+                        <p>
+                            Your current location
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-connector"></div>
+
+
+                <!-- REAL PICKUPS WILL BE LOADED BY JAVASCRIPT -->
+
+                <div
+                    id="dynamicPickupStops"
+                ></div>
+
+
+                <!-- DESTINATION -->
+
+                <div class="route-connector"></div>
+
+
+                <div class="route-stop destination-stop">
+
+                    <div class="stop-number">
+
+                        <i class="fa-solid fa-building"></i>
+
+                    </div>
+
+
+                    <div class="stop-content">
+
+                        <span>
+                            DESTINATION
+                        </span>
+
+
+                        <h3 id="destinationName">
+                            Delivery Destination
+                        </h3>
+
+
+                        <p>
+                            Final donation delivery location
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ROUTE DETAILS
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="route-detail-grid">
+
+
+                <div class="route-detail-card">
+
+                    <i class="fa-solid fa-road"></i>
+
+                    <span>
+                        Distance Saved
+                    </span>
+
+                    <strong id="distanceSaved">
+                        Calculating...
+                    </strong>
+
+                    <small>
+                        Compared with unoptimized order
+                    </small>
+
+                </div>
+
+
+
+                <div class="route-detail-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>
+                        Time Saved
+                    </span>
+
+                    <strong id="timeSaved">
+                        Calculating...
+                    </strong>
+
+                    <small>
+                        Estimated reduction
+                    </small>
+
+                </div>
+
+
+
+                <div class="route-detail-card">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    <span>
+                        Travel Efficiency
+                    </span>
+
+                    <strong id="travelEfficiency">
+                        Calculating...
+                    </strong>
+
+                    <small>
+                        Based on current route
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ROUTE INFORMATION
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Intelligent Route Optimization
+                    </h3>
+
+
+                    <p>
+                        OrphanConnect can calculate an efficient
+                        pickup order using pickup locations,
+                        distance, urgency and destination.
+                    </p>
+
+
+                    <div class="route-algorithm-points">
+
+
+                        <div>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <span>
+                                Location-based distance
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <span>
+                                Emergency priority
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <span>
+                                Required delivery time
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-route"></i>
+
+                            <span>
+                                Route efficiency
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRIVACY
+        ================================================== -->
+
+        <div class="privacy-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+
+            <div>
+
+                <h4>
+                    Location Privacy
+                </h4>
+
+
+                <p>
+
+                    Volunteer and donor locations are used
+                    only for pickup coordination and route
+                    optimization. Sensitive personal information
+                    is not exposed unnecessarily.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     LEAFLET
+===================================================== -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+
+<!-- =====================================================
+     ORPHANCONNECT JAVASCRIPT
+===================================================== -->
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/route.js"></script>
+
+
+<!-- =====================================================
+     DYNAMIC ROUTE UI
+===================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        /*
+         * volunteer.js loads the real pickup data
+         * and the map.
+         *
+         * This small section only makes sure the
+         * old hard-coded route text is not displayed.
+         */
+
+
+        const routeStatusText =
+            document.getElementById(
+                "routeStatusText"
+            );
+
+
+        if (routeStatusText) {
+
+            routeStatusText.textContent =
+                "Your assigned pickup locations are being loaded.";
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

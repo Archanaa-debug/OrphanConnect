@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | OrphanConnect</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/volunteer.css">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body class="dashboard-page">
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="dashboard-navbar">
+
+        <div class="container-fluid">
+
+            <div class="dashboard-brand">
+                <i class="fa-solid fa-hands-holding-heart"></i>
+                Orphan<span>Connect</span>
+            </div>
+
+            <div class="dashboard-user">
+
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="user-details">
+                    <strong id="donorName">Donor</strong>
+                    <span>Donor Account</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn"
+                    title="Logout"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         DASHBOARD LAYOUT
+    ====================================================== -->
+
+    <div class="dashboard-layout">
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-menu">
+
+                <a
+                    href="dashboard.html"
+                    class="sidebar-link active"
+                >
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a
+                    href="donate.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span>Donate</span>
+                </a>
+
+                <a
+                    href="my-donations.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>My Donations</span>
+                </a>
+
+                <a
+                    href="nearby-needs.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Nearby Needs</span>
+                </a>
+
+                <a
+                    href="emergency-requests.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Emergency Requests</span>
+                </a>
+
+                <a
+                    href="my-impact.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>My Impact</span>
+                </a>
+
+                <a
+                    href="preferences.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Preferences</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="../index.html"
+                    class="sidebar-link"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="dashboard-main">
+
+            <section class="account-location-card" aria-labelledby="accountLocationHeading">
+                <div>
+                    <h2 id="accountLocationHeading">Improve nearby matches</h2>
+                    <p id="accountLocationMessage" aria-live="polite"></p>
+                </div>
+                <button type="button" id="updateAccountLocationBtn">
+                    <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                    Share or update location
+                </button>
+            </section>
+
+            <!-- PAGE HEADER -->
+
+            <div class="dashboard-header">
+
+                <div>
+                    <span class="section-label">
+                        DONOR DASHBOARD
+                    </span>
+
+                    <h1>
+                        Welcome, <span id="welcomeName">Donor</span>!
+                    </h1>
+
+                    <p>
+                        Help resources reach orphanages where they
+                        are needed most.
+                    </p>
+                </div>
+
+                <a
+                    href="donate.html"
+                    class="dashboard-primary-btn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Make a Donation
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <section class="dashboard-stats">
+
+                <!-- Total Donations -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <span>Total Donations</span>
+                        <strong id="totalDonations">0</strong>
+                        <small>Donations made</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Completed -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <span>Completed</span>
+                        <strong id="completedDonations">0</strong>
+                        <small>Successfully delivered</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Active -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <span>Active Donations</span>
+                        <strong id="activeDonations">0</strong>
+                        <small>Currently in progress</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Impact -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <span>Impact Score</span>
+                        <strong id="impactScore">0</strong>
+                        <small>Your contribution</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 QUICK ACTIONS
+            ================================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            QUICK ACTIONS
+                        </span>
+
+                        <h2>What would you like to do?</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <a
+                        href="donate.html"
+                        class="quick-action-card"
+                    >
+                        <div class="quick-action-icon">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Donate Resources</h3>
+                            <p>
+                                Submit food, clothes, books,
+                                medical supplies and more.
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+
+                    <a
+                        href="nearby-needs.html"
+                        class="quick-action-card"
+                    >
+                        <div class="quick-action-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div>
+                            <h3>Find Nearby Needs</h3>
+                            <p>
+                                Discover requirements near
+                                your location.
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+
+                    <a
+                        href="emergency-requests.html"
+                        class="quick-action-card"
+                    >
+                        <div class="quick-action-icon emergency">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+
+                        <div>
+                            <h3>Emergency Requests</h3>
+                            <p>
+                                View urgent requirements that
+                                match your preferences.
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SMART MATCHING
+            ================================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            SMART MATCHING
+                        </span>
+
+                        <h2>Recommended for You</h2>
+
+                        <p>
+                            Opportunities selected using your
+                            preferences and location.
+                        </p>
+                    </div>
+
+                    <a href="nearby-needs.html">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div
+                    id="recommendedNeeds"
+                    class="recommendation-grid"
+                >
+
+                    <!-- Sample recommendation -->
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-top">
+
+                            <span class="status-badge urgent">
+                                Urgent
+                            </span>
+
+                            <span>
+                                4.2 km away
+                            </span>
+
+                        </div>
+
+                        <h3>Food Supplies</h3>
+
+                        <p class="organization-name">
+                            Sunrise Children's Home
+                        </p>
+
+                        <div class="need-details">
+
+                            <div>
+                                <i class="fa-solid fa-box"></i>
+                                <span>
+                                    Required: 50 units
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-clock"></i>
+                                <span>
+                                    Needed within 2 days
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="match-btn"
+                            type="button"
+                        >
+                            View Requirement
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="empty-recommendation" id="emptyRecommendation">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        <h3>Smart matches will appear here</h3>
+
+                        <p>
+                            Once your account is connected to the
+                            OrphanConnect network, suitable
+                            requirements will be recommended here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 RECENT DONATIONS
+            ================================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            ACTIVITY
+                        </span>
+
+                        <h2>Recent Donations</h2>
+                    </div>
+
+                    <a href="my-donations.html">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Donation</th>
+                                <th>Category</th>
+                                <th>Matched To</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="recentDonations">
+
+                            <tr>
+
+                                <td colspan="5">
+
+                                    <div class="table-empty">
+
+                                        <i class="fa-solid fa-box-open"></i>
+
+                                        <strong>No donations yet</strong>
+
+                                        <span>
+                                            Your donation history will
+                                            appear here.
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRIVACY NOTICE
+            ================================================== -->
+
+            <section class="privacy-dashboard-card">
+
+                <div class="privacy-dashboard-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your privacy is protected
+                    </strong>
+
+                    <p>
+                        Your identity remains private by default.
+                        Orphanages normally see an anonymous donor
+                        reference unless you explicitly choose to
+                        share your identity.
+                    </p>
+
+                </div>
+
+                <a href="preferences.html">
+                    Manage Privacy
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+<script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/donor.js"></script>
+    <script src="../js/location.js"></script>
+
+</body>
+
+</html>

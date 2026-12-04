@@ -1,0 +1,1028 @@
+/* =====================================================
+   VOLUNTEER DASHBOARD
+===================================================== */
+
+.volunteer-status-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px 20px;
+
+    margin-bottom: 25px;
+
+    background: #E7F3EE;
+
+    border: 1px solid #C7E2D8;
+
+    border-radius: 14px;
+}
+
+
+.volunteer-status-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #287A68;
+}
+
+
+.volunteer-status-content {
+    flex: 1;
+}
+
+
+.volunteer-status-content h3 {
+    margin: 0 0 4px;
+
+    color: #205448;
+
+    font-size: 1rem;
+}
+
+
+.volunteer-status-content p {
+    margin: 0;
+
+    color: #607A72;
+
+    font-size: 0.82rem;
+}
+
+
+.availability-toggle {
+    border: 1px solid #287A68;
+
+    background: #ffffff;
+
+    color: #287A68;
+
+    padding: 8px 15px;
+
+    border-radius: 20px;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.volunteer-pickup-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.volunteer-pickup-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #E4ECE8;
+
+    border-radius: 12px;
+}
+
+
+.volunteer-pickup-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #E7F3EE;
+
+    color: #176B5B;
+}
+
+
+.volunteer-pickup-info {
+    flex: 1;
+}
+
+
+.volunteer-pickup-info > span {
+    color: #6D7975;
+
+    font-size: 0.73rem;
+
+    font-weight: 600;
+}
+
+
+.volunteer-pickup-info h3 {
+    margin: 4px 0;
+
+    color: #24322F;
+
+    font-size: 0.95rem;
+}
+
+
+.volunteer-pickup-info p {
+    margin: 0;
+
+    color: #6D7975;
+
+    font-size: 0.75rem;
+}
+
+
+.volunteer-pickup-info p i {
+    color: #176B5B;
+}
+
+
+.pickup-go-btn {
+    border: 1px solid #176B5B;
+
+    background: #ffffff;
+
+    color: #176B5B;
+
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    font-size: 0.76rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+.pickup-go-btn:hover {
+    background: #E7F3EE;
+
+    color: #0F4F43;
+}
+
+
+.pickup-go-btn.disabled {
+    border-color: #D5E0DC;
+
+    color: #7B8783;
+
+    background: #FFF9F2;
+}
+
+
+.volunteer-impact-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    background: #E7F3EE;
+
+    border: 1px solid #CFE6DE;
+
+    border-radius: 14px;
+}
+
+
+.volunteer-impact-icon {
+    width: 50px;
+    height: 50px;
+
+    min-width: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #176B5B;
+
+    color: #ffffff;
+
+    border-radius: 50%;
+}
+
+
+.volunteer-impact-card span {
+    color: #6D7975;
+
+    font-size: 0.78rem;
+}
+
+
+.volunteer-impact-card h2 {
+    margin: 5px 0;
+
+    color: #31564D;
+
+    font-size: 1.15rem;
+}
+
+
+.volunteer-impact-card p {
+    margin: 0;
+
+    color: #65736F;
+
+    font-size: 0.82rem;
+}
+
+
+.impact-number {
+    margin-left: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 90px;
+
+    padding: 12px;
+
+    background: #ffffff;
+
+    border-radius: 10px;
+}
+
+
+.impact-number strong {
+    color: #176B5B;
+
+    font-size: 1.5rem;
+}
+
+
+.impact-number span {
+    color: #6D7975;
+
+    font-size: 0.7rem;
+}
+
+
+@media (max-width: 700px) {
+
+    .volunteer-status-card {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .volunteer-status-content {
+        min-width: calc(100% - 65px);
+    }
+
+
+    .availability-toggle {
+        margin-left: 61px;
+    }
+
+
+    .volunteer-pickup-card {
+        flex-wrap: wrap;
+    }
+
+
+    .volunteer-pickup-info {
+        min-width: calc(100% - 65px);
+    }
+
+
+    .pickup-go-btn {
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .volunteer-impact-card {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .impact-number {
+        margin-left: 0;
+
+        width: 100%;
+    }
+
+}
+/* =====================================================
+   MY PICKUPS
+===================================================== */
+
+.my-pickup-card {
+    background: #ffffff;
+
+    border: 1px solid #E4ECE8;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    margin-top: 18px;
+
+    transition: all 0.2s ease;
+}
+
+
+.my-pickup-card:hover {
+    box-shadow:
+        0 8px 24px rgba(80, 60, 120, 0.08);
+
+    transform: translateY(-2px);
+}
+
+
+.completed-pickup {
+    border-left: 4px solid #287A68;
+}
+
+
+.my-pickup-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 20px;
+}
+
+
+.my-pickup-header h3 {
+    margin: 5px 0 0;
+
+    color: #24322F;
+
+    font-size: 1.1rem;
+}
+
+
+.my-pickup-details {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    padding: 18px 0;
+
+    margin-top: 18px;
+
+    border-top: 1px solid #E3EAE7;
+
+    border-bottom: 1px solid #E3EAE7;
+}
+
+
+.my-pickup-details div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.my-pickup-details i {
+    color: #176B5B;
+
+    margin-bottom: 3px;
+}
+
+
+.my-pickup-details span {
+    color: #6D7975;
+
+    font-size: 0.75rem;
+}
+
+
+.my-pickup-details strong {
+    color: #24322F;
+
+    font-size: 0.84rem;
+}
+
+
+.pickup-status-message {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+    padding: 13px 15px;
+
+    background: #FFF5D9;
+
+    border-radius: 9px;
+
+    color: #75601D;
+
+    font-size: 0.82rem;
+}
+
+
+.pickup-status-message i {
+    color: #9A6800;
+}
+
+
+.transit-message {
+    background: #E7F3EE;
+
+    color: #42645C;
+}
+
+
+.transit-message i {
+    color: #176B5B;
+}
+
+
+.my-pickup-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+
+.my-pickup-actions button,
+.my-pickup-actions a {
+    border-radius: 8px;
+
+    padding: 9px 15px;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+@media (max-width: 900px) {
+
+    .my-pickup-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .my-pickup-header {
+        flex-direction: column;
+    }
+
+
+    .my-pickup-details {
+        grid-template-columns: 1fr;
+    }
+
+
+    .my-pickup-actions {
+        flex-direction: column;
+    }
+
+
+    .my-pickup-actions button,
+    .my-pickup-actions a {
+        width: 100%;
+
+        text-align: center;
+    }
+
+}
+/* =====================================================
+   VOLUNTEER ROUTE
+===================================================== */
+
+.route-summary {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+
+.route-status-banner {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 18px 20px;
+
+    margin-bottom: 25px;
+
+    background: #E7F3EE;
+
+    border: 1px solid #C7E2D8;
+
+    border-radius: 14px;
+}
+
+
+.route-status-icon {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #287A68;
+}
+
+
+.route-status-banner h3 {
+    margin: 0 0 4px;
+
+    color: #205448;
+
+    font-size: 1rem;
+}
+
+
+.route-status-banner p {
+    margin: 0;
+
+    color: #607A72;
+
+    font-size: 0.82rem;
+}
+
+
+.route-map {
+    width: 100%;
+
+    height: 430px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    border: 1px solid #E4ECE8;
+}
+
+
+.route-stops {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+
+.route-stop {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #E4ECE8;
+
+    border-radius: 12px;
+}
+
+
+.stop-number {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #E7F3EE;
+
+    color: #176B5B;
+
+    font-weight: 700;
+}
+
+
+.start-stop .stop-number {
+    background: #E2F0EB;
+
+    color: #176B5B;
+}
+
+
+.destination-stop .stop-number {
+    background: #E7F3EE;
+
+    color: #287A68;
+}
+
+
+.stop-content {
+    flex: 1;
+}
+
+
+.stop-content > span {
+    color: #6D7975;
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+}
+
+
+.stop-content h3 {
+    margin: 4px 0;
+
+    color: #24322F;
+
+    font-size: 0.95rem;
+}
+
+
+.stop-content p {
+    margin: 0;
+
+    color: #6D7975;
+
+    font-size: 0.75rem;
+}
+
+
+.stop-content p i {
+    color: #176B5B;
+}
+
+
+.stop-distance {
+    padding: 6px 10px;
+
+    background: #E7F3EE;
+
+    color: #176B5B;
+
+    border-radius: 7px;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+}
+
+
+.route-connector {
+    width: 2px;
+
+    height: 25px;
+
+    margin-left: 36px;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #AFC8C0 0,
+            #AFC8C0 6px,
+            transparent 6px,
+            transparent 11px
+        );
+}
+
+
+.route-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+.route-detail-card {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #E4ECE8;
+
+    border-radius: 12px;
+}
+
+
+.route-detail-card > i {
+    color: #176B5B;
+
+    font-size: 1.1rem;
+
+    margin-bottom: 5px;
+}
+
+
+.route-detail-card span {
+    color: #6D7975;
+
+    font-size: 0.76rem;
+}
+
+
+.route-detail-card strong {
+    color: #24322F;
+
+    font-size: 1.2rem;
+}
+
+
+.route-detail-card small {
+    color: #7F8B87;
+
+    font-size: 0.7rem;
+}
+
+
+.route-algorithm-points {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.route-algorithm-points div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #D6E3DE;
+
+    border-radius: 8px;
+}
+
+
+.route-algorithm-points i {
+    color: #176B5B;
+}
+
+
+.route-algorithm-points span {
+    color: #52615D;
+
+    font-size: 0.76rem;
+}
+
+
+/* =====================================================
+   ROUTE RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .route-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .route-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .route-summary {
+        grid-template-columns: 1fr;
+    }
+
+
+    .route-status-banner {
+        align-items: flex-start;
+    }
+
+
+    .route-map {
+        height: 350px;
+    }
+
+
+    .route-stop {
+        align-items: flex-start;
+    }
+
+
+    .stop-distance {
+        margin-left: auto;
+    }
+
+
+    .route-algorithm-points {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =====================================================
+   ORPHANCONNECT VOLUNTEER WARM THEME POLISH
+   Visual-only enhancement — existing structure preserved
+===================================================== */
+
+.volunteer-status-card,
+.volunteer-pickup-card,
+.my-pickup-card,
+.route-stop,
+.route-detail-card {
+    box-shadow: 0 6px 22px rgba(15, 79, 67, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.volunteer-pickup-card:hover,
+.my-pickup-card:hover,
+.route-stop:hover,
+.route-detail-card:hover {
+    border-color: #B8D8CF;
+    box-shadow: 0 10px 28px rgba(15, 79, 67, 0.09);
+}
+
+.volunteer-status-card,
+.route-status-banner {
+    background: linear-gradient(135deg, #E7F3EE, #F3FAF7);
+    border-color: #C7E2D8;
+}
+
+.volunteer-status-icon,
+.route-status-icon {
+    box-shadow: 0 4px 12px rgba(23, 107, 91, 0.08);
+}
+
+.availability-toggle {
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.availability-toggle:hover {
+    transform: translateY(-1px);
+    background: #176B5B;
+    color: #FFFFFF;
+}
+
+.volunteer-pickup-icon,
+.stop-number,
+.route-detail-card > i {
+    transition: transform 0.18s ease;
+}
+
+.volunteer-pickup-card:hover .volunteer-pickup-icon,
+.route-stop:hover .stop-number {
+    transform: scale(1.04);
+}
+
+.volunteer-impact-card {
+    background: linear-gradient(135deg, #EAF5F1, #FFF8EC);
+    border-color: #CFE6DE;
+    box-shadow: 0 8px 24px rgba(15, 79, 67, 0.07);
+}
+
+.volunteer-impact-icon {
+    background: linear-gradient(135deg, #176B5B, #2A8A76);
+}
+
+.impact-number {
+    border: 1px solid #E4ECE8;
+    box-shadow: 0 4px 14px rgba(15, 79, 67, 0.06);
+}
+
+.pickup-status-message {
+    border: 1px solid #E8D29A;
+}
+
+.transit-message {
+    background: #EAF5F1;
+    color: #42645C;
+    border: 1px solid #CFE6DE;
+}
+
+.route-map {
+    box-shadow: 0 8px 24px rgba(15, 79, 67, 0.07);
+}
+
+.route-stop {
+    background: #FFFCF8;
+}
+
+.start-stop .stop-number {
+    background: #EAF5F1;
+    color: #176B5B;
+}
+
+.destination-stop .stop-number {
+    background: #E7F3EE;
+    color: #287A68;
+}
+
+.stop-distance {
+    background: #E7F3EE;
+    color: #176B5B;
+}
+
+.route-algorithm-points div {
+    background: #FFFCF8;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.route-algorithm-points div:hover {
+    border-color: #8FC7B9;
+    transform: translateY(-1px);
+}
+
+.pickup-go-btn:hover {
+    background: #E7F3EE;
+    color: #0F4F43;
+}
+
+.my-pickup-actions button,
+.my-pickup-actions a {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.my-pickup-actions button:hover,
+.my-pickup-actions a:hover {
+    transform: translateY(-1px);
+}

@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Emergency Requests | OrphanConnect</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Project CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/donor.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+
+<nav class="navbar navbar-expand-lg dashboard-navbar">
+
+    <div class="container-fluid">
+
+        <a
+            class="navbar-brand"
+            href="../index.html"
+        >
+
+            <i class="fa-solid fa-hand-holding-heart"></i>
+
+            OrphanConnect
+
+        </a>
+
+
+        <div class="navbar-user">
+
+            <span>
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                Donor
+
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ============================================================
+     LAYOUT
+============================================================ -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ========================================================
+         SIDEBAR
+    ========================================================= -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-menu">
+
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="donate.html">
+
+                <i class="fa-solid fa-gift"></i>
+
+                <span>Donate</span>
+
+            </a>
+
+
+            <a href="my-donations.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                <span>My Donations</span>
+
+            </a>
+
+
+            <a href="nearby-needs.html">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <span>Nearby Needs</span>
+
+            </a>
+
+
+            <a
+                href="emergency-requests.html"
+                class="active"
+            >
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <span>Emergency Requests</span>
+
+            </a>
+
+
+            <a href="my-impact.html">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>My Impact</span>
+
+            </a>
+
+
+            <a href="preferences.html">
+
+                <i class="fa-solid fa-sliders"></i>
+
+                <span>Preferences</span>
+
+            </a>
+
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>Home</span>
+
+            </a>
+
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================================================
+         MAIN CONTENT
+    ========================================================= -->
+
+    <main class="dashboard-main">
+
+
+        <!-- ====================================================
+             HEADER
+        ==================================================== -->
+
+        <div class="dashboard-page-header">
+
+            <div>
+
+                <h1>
+                    Emergency Requests
+                </h1>
+
+                <p>
+                    Help orphanages respond to urgent needs
+                    through priority-based donation matching.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================================================
+             EMERGENCY INFO
+        ==================================================== -->
+
+        <section class="emergency-info-card">
+
+            <div class="emergency-info-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Emergency Donation Network
+                </h4>
+
+                <p>
+                    Emergency requests are given higher priority
+                    when essential supplies are urgently required.
+                    Your donation can help fulfill critical needs faster.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             FILTERS
+        ==================================================== -->
+
+        <section class="needs-filter-card">
+
+            <div class="filter-header">
+
+                <h5>
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    Filter Emergency Requests
+
+                </h5>
+
+                <p>
+                    Find urgent requirements that match
+                    your donation preferences.
+                </p>
+
+            </div>
+
+
+            <div class="row g-3">
+
+
+                <!-- CATEGORY -->
+
+                <div class="col-md-4">
+
+                    <label for="emergencyCategory">
+                        Category
+                    </label>
+
+                    <select
+                        id="emergencyCategory"
+                        class="form-select"
+                    >
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="food">
+                            Food
+                        </option>
+
+                        <option value="medical">
+                            Medical
+                        </option>
+
+                        <option value="clothes">
+                            Clothes
+                        </option>
+
+                        <option value="education">
+                            Education
+                        </option>
+
+                        <option value="shelter">
+                            Shelter
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DISTANCE -->
+
+                <div class="col-md-4">
+
+                    <label for="emergencyDistance">
+                        Distance
+                    </label>
+
+                    <select
+                        id="emergencyDistance"
+                        class="form-select"
+                    >
+
+                        <option value="100">
+                            Any Distance
+                        </option>
+
+                        <option value="5">
+                            Within 5 km
+                        </option>
+
+                        <option value="10">
+                            Within 10 km
+                        </option>
+
+                        <option value="20">
+                            Within 20 km
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PRIORITY -->
+
+                <div class="col-md-4">
+
+                    <label for="emergencyPriority">
+                        Priority
+                    </label>
+
+                    <select
+                        id="emergencyPriority"
+                        class="form-select"
+                    >
+
+                        <option value="all">
+                            All Priorities
+                        </option>
+
+                        <option value="critical">
+                            Critical
+                        </option>
+
+                        <option value="high">
+                            High
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             EMERGENCY REQUESTS
+        ==================================================== -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h4>
+                    Active Emergency Requests
+                </h4>
+
+                <p id="emergencyCount">
+                    Loading emergency requests...
+                </p>
+
+            </div>
+
+
+
+            <!-- DYNAMIC REQUEST LIST -->
+
+            <div id="emergencyRequestList">
+
+                <div class="text-center py-5">
+
+                    <div
+                        class="spinner-border text-danger"
+                        role="status"
+                    ></div>
+
+                    <p class="mt-3">
+                        Loading emergency requests...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="noEmergencyRequests"
+                class="donation-empty"
+                style="display:none;"
+            >
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h4>
+                    No Matching Emergency Requests
+                </h4>
+
+                <p>
+                    Try changing your filters or check again later.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             SAFETY / PRIVACY
+        ==================================================== -->
+
+        <section class="privacy-card">
+
+            <div class="privacy-icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+
+            <div>
+
+                <h5>
+                    Emergency Matching & Privacy
+                </h5>
+
+                <p>
+                    Your personal information and exact location
+                    are protected. Emergency matching will use only
+                    the information required to coordinate your donation.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+<!-- IMPORTANT: api.js must load before this page script -->
+
+<script src="../js/api.js"></script>
+
+<script src="../js/auth.js"></script>
+
+<script src="../js/donor.js"></script>
+
+
+
+<script>
+
+
+// ============================================================
+// EMERGENCY REQUEST DATA
+// ============================================================
+
+let emergencyRequests = [];
+let donorResponses = [];
+
+
+// ============================================================
+// DONOR LOCATION
+// ============================================================
+
+let donorLatitude = null;
+
+let donorLongitude = null;
+
+
+
+// ============================================================
+// GET DONOR LOCATION
+// ============================================================
+
+function getDonorLocation() {
+
+    if (!navigator.geolocation) {
+
+        return;
+
+    }
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        position => {
+
+            donorLatitude =
+                position.coords.latitude;
+
+            donorLongitude =
+                position.coords.longitude;
+
+            console.log(
+                "Donor location:",
+                donorLatitude,
+                donorLongitude
+            );
+
+            renderEmergencyRequests();
+
+        },
+
+        error => {
+
+            console.log(
+                "Donor location unavailable:",
+                error.message
+            );
+
+        }
+
+    );
+
+}
+
+
+
+// ============================================================
+// CALCULATE DISTANCE
+// ============================================================
+
+function calculateDistance(
+    lat1,
+    lon1,
+    lat2,
+    lon2
+) {
+
+    if (
+        lat1 === null ||
+        lon1 === null ||
+        lat2 === null ||
+        lon2 === null
+    ) {
+
+        return null;
+
+    }
+
+
+    const R = 6371;
+
+    const dLat =
+        (lat2 - lat1) *
+        Math.PI /
+        180;
+
+    const dLon =
+        (lon2 - lon1) *
+        Math.PI /
+        180;
+
+
+    const a =
+        Math.sin(dLat / 2) *
+        Math.sin(dLat / 2) +
+
+        Math.cos(
+            lat1 *
+            Math.PI /
+            180
+        ) *
+
+        Math.cos(
+            lat2 *
+            Math.PI /
+            180
+        ) *
+
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+
+    const c =
+        2 *
+        Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+        );
+
+
+    return R * c;
+
+}
+
+
+
+// ============================================================
+// ESCAPE HTML
+// ============================================================
+
+function escapeEmergencyHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+
+// ============================================================
+// FORMAT CATEGORY
+// ============================================================
+
+function formatEmergencyCategory(category) {
+
+    if (!category) {
+
+        return "Other";
+
+    }
+
+
+    return String(category)
+
+        .charAt(0)
+        .toUpperCase()
+
+        +
+        String(category)
+            .slice(1)
+            .toLowerCase();
+
+}
+
+
+
+// ============================================================
+// FORMAT DATE
+// ============================================================
+
+function formatEmergencyDate(dateValue) {
+
+    if (!dateValue) {
+
+        return "Not specified";
+
+    }
+
+
+    const date =
+        new Date(dateValue);
+
+
+    if (Number.isNaN(date.getTime())) {
+
+        return "Not specified";
+
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+
+// ============================================================
+// PRIORITY CLASS
+// ============================================================
+
+function getEmergencyPriorityClass(priority) {
+
+    const value =
+        String(priority || "")
+            .toLowerCase();
+
+
+    if (value === "critical") {
+
+        return "critical";
+
+    }
+
+
+    if (value === "high") {
+
+        return "high";
+
+    }
+
+
+    return "medium";
+
+}
+
+
+
+// ============================================================
+// PRIORITY RESPONSE TEXT
+// ============================================================
+
+function getEmergencyResponseText(priority) {
+
+    const value =
+        String(priority || "")
+            .toLowerCase();
+
+
+    if (value === "critical") {
+
+        return "Immediate response";
+
+    }
+
+
+    if (value === "high") {
+
+        return "Within 24 hrs";
+
+    }
+
+
+    return "As soon as possible";
+
+}
+
+
+
+// ============================================================
+// LOAD EMERGENCY REQUESTS
+// ============================================================
+
+async function loadEmergencyRequests() {
+
+    const list =
+        document.getElementById(
+            "emergencyRequestList"
+        );
+
+
+    const count =
+        document.getElementById(
+            "emergencyCount"
+        );
+
+
+    try {
+
+        console.log(
+            "Loading active emergency requests..."
+        );
+
+
+        const response =
+            await apiRequest(
+                "/emergency-requests/active"
+            );
+
+
+        console.log(
+            "Emergency API response:",
+            response
+        );
+
+
+        emergencyRequests =
+            Array.isArray(response?.data)
+                ? response.data
+                : [];
+
+        const responsesResponse =
+            await apiRequest("/emergency-responses/my");
+        donorResponses =
+            Array.isArray(responsesResponse?.data)
+                ? responsesResponse.data
+                : [];
+
+
+        console.log(
+            "Active emergency requests:",
+            emergencyRequests
+        );
+
+
+        if (count) {
+
+            count.textContent =
+                `Showing ${emergencyRequests.length} active emergency request${
+                    emergencyRequests.length === 1
+                        ? ""
+                        : "s"
+                }`;
+
+        }
+
+
+        renderEmergencyRequests();
+
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load emergency requests:",
+            error
+        );
+
+
+        emergencyRequests = [];
+
+
+        if (count) {
+
+            count.textContent =
+                "Unable to load emergency requests.";
+
+        }
+
+
+        if (list) {
+
+            list.innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Unable to load emergency requests.
+
+                    <br>
+
+                    <small>
+                        ${escapeEmergencyHtml(
+                            error.message
+                        )}
+                    </small>
+
+                </div>
+
+            `;
+
+        }
+
+
+        const empty =
+            document.getElementById(
+                "noEmergencyRequests"
+            );
+
+
+        if (empty) {
+
+            empty.style.display =
+                "none";
+
+        }
+
+    }
+
+}
+
+
+
+// ============================================================
+// RENDER EMERGENCY REQUESTS
+// ============================================================
+
+function renderEmergencyRequests() {
+
+    const list =
+        document.getElementById(
+            "emergencyRequestList"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "noEmergencyRequests"
+        );
+
+
+    const count =
+        document.getElementById(
+            "emergencyCount"
+        );
+
+
+    if (!list) {
+
+        return;
+
+    }
+
+
+    const categoryFilter =
+        document.getElementById(
+            "emergencyCategory"
+        )?.value || "all";
+
+
+    const distanceFilter =
+        Number(
+            document.getElementById(
+                "emergencyDistance"
+            )?.value || 100
+        );
+
+
+    const priorityFilter =
+        document.getElementById(
+            "emergencyPriority"
+        )?.value || "all";
+
+
+
+    // ========================================================
+    // FILTER
+    // ========================================================
+
+    const filtered =
+        emergencyRequests.filter(
+            request => {
+
+
+                // CATEGORY
+
+                const category =
+                    String(
+                        request.category || ""
+                    )
+                    .toLowerCase();
+
+
+                if (
+                    categoryFilter !== "all" &&
+                    category !== categoryFilter
+                ) {
+
+                    return false;
+
+                }
+
+
+
+                // PRIORITY
+
+                const priority =
+                    String(
+                        request.priority || ""
+                    )
+                    .toLowerCase();
+
+
+                if (
+                    priorityFilter !== "all" &&
+                    priority !== priorityFilter
+                ) {
+
+                    return false;
+
+                }
+
+
+
+                // DISTANCE
+
+                if (
+                    distanceFilter < 100
+                ) {
+
+                    const requestLat =
+                        request.latitude;
+
+                    const requestLng =
+                        request.longitude;
+
+
+                    const distance =
+                        calculateDistance(
+                            donorLatitude,
+                            donorLongitude,
+                            requestLat,
+                            requestLng
+                        );
+
+
+                    /*
+                     * If donor location is not
+                     * available, don't hide the
+                     * request.
+                     */
+
+                    if (
+                        distance !== null &&
+                        distance > distanceFilter
+                    ) {
+
+                        return false;
+
+                    }
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+
+
+    // ========================================================
+    // UPDATE COUNT
+    // ========================================================
+
+    if (count) {
+
+        count.textContent =
+            `Showing ${filtered.length} active emergency request${
+                filtered.length === 1
+                    ? ""
+                    : "s"
+            }`;
+
+    }
+
+
+
+    // ========================================================
+    // EMPTY STATE
+    // ========================================================
+
+    if (filtered.length === 0) {
+
+        list.innerHTML = "";
+
+        if (empty) {
+
+            empty.style.display =
+                "block";
+
+        }
+
+        return;
+
+    }
+
+
+    if (empty) {
+
+        empty.style.display =
+            "none";
+
+    }
+
+
+
+    // ========================================================
+    // CREATE CARDS
+    // ========================================================
+
+    list.innerHTML =
+        filtered
+            .map(
+                request =>
+                    createEmergencyCard(request)
+            )
+            .join("");
+
+}
+
+
+
+// ============================================================
+// CREATE EMERGENCY CARD
+// ============================================================
+
+function createEmergencyCard(request) {
+
+
+    const required =
+        Number(
+            request.quantityRequired
+        ) || 0;
+
+
+    const fulfilled =
+        Number(
+            request.quantityFulfilled
+        ) || 0;
+
+
+    const remaining =
+        Math.max(
+            required - fulfilled,
+            0
+        );
+
+
+    const progress =
+        required > 0
+            ? Math.min(
+                Math.round(
+                    (
+                        fulfilled /
+                        required
+                    ) * 100
+                ),
+                100
+            )
+            : 0;
+
+
+
+    const priority =
+        getEmergencyPriorityClass(
+            request.priority
+        );
+
+
+    const responseText =
+        getEmergencyResponseText(
+            request.priority
+        );
+
+
+
+    // ========================================================
+    // ORPHANAGE NAME
+    // ========================================================
+
+    const orphanage =
+        request.orphanage || {};
+
+
+    const orphanageName =
+        orphanage.fullName ||
+        "Orphanage";
+
+
+
+    // ========================================================
+    // DISTANCE
+    // ========================================================
+
+    let distanceText =
+        "Location unavailable";
+
+
+    const requestLat =
+        request.latitude;
+
+
+    const requestLng =
+        request.longitude;
+
+
+    const distance =
+        calculateDistance(
+            donorLatitude,
+            donorLongitude,
+            requestLat,
+            requestLng
+        );
+
+
+    if (distance !== null) {
+
+        distanceText =
+            `${distance.toFixed(1)} km`;
+
+    } else if (
+        request.city
+    ) {
+
+        distanceText =
+            escapeEmergencyHtml(
+                request.city
+            );
+
+    }
+
+
+
+    // ========================================================
+    // CARD
+    // ========================================================
+
+    return `
+
+        <div
+            class="emergency-request-card"
+            data-category="${escapeEmergencyHtml(
+                String(
+                    request.category || ""
+                ).toLowerCase()
+            )}"
+            data-priority="${escapeEmergencyHtml(
+                String(
+                    request.priority || ""
+                ).toLowerCase()
+            )}"
+        >
+
+
+            <!-- HEADER -->
+
+            <div class="emergency-request-header">
+
+                <div>
+
+                    <span class="emergency-label">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        EMERGENCY
+
+                    </span>
+
+
+                    <span
+                        class="priority-badge ${priority}"
+                    >
+
+                        ${escapeEmergencyHtml(
+                            request.priority
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <span class="distance-badge">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    ${distanceText}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- TITLE -->
+
+            <h3>
+
+                ${escapeEmergencyHtml(
+                    request.item ||
+                    "Emergency Requirement"
+                )}
+
+            </h3>
+
+
+
+            <!-- ORPHANAGE -->
+
+            <h6>
+
+                <i class="fa-solid fa-building"></i>
+
+                ${escapeEmergencyHtml(
+                    orphanageName
+                )}
+
+            </h6>
+
+
+
+            <!-- REASON -->
+
+            <p>
+
+                ${escapeEmergencyHtml(
+                    request.reason ||
+                    "Urgent assistance is required."
+                )}
+
+            </p>
+
+
+
+            <!-- DETAILS -->
+
+            <div class="emergency-details">
+
+
+                <div>
+
+                    <span>
+                        Category
+                    </span>
+
+                    <strong>
+
+                        ${escapeEmergencyHtml(
+                            formatEmergencyCategory(
+                                request.category
+                            )
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+
+                <div>
+
+                    <span>
+                        Required
+                    </span>
+
+                    <strong>
+
+                        ${required}
+                        ${escapeEmergencyHtml(
+                            request.unit || ""
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+
+                <div>
+
+                    <span>
+                        Remaining
+                    </span>
+
+                    <strong>
+
+                        ${remaining}
+                        ${escapeEmergencyHtml(
+                            request.unit || ""
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DATE / RESPONSE -->
+
+            <div class="emergency-details">
+
+
+                <div>
+
+                    <span>
+                        Required By
+                    </span>
+
+                    <strong>
+
+                        ${formatEmergencyDate(
+                            request.requiredBy
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Response
+                    </span>
+
+                    <strong>
+
+                        ${responseText}
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="emergency-progress">
+
+                <div class="progress">
+
+                    <div
+                        class="progress-bar"
+                        style="width:${progress}%"
+                    ></div>
+
+                </div>
+
+
+                <small>
+
+                    ${fulfilled}
+                    ${escapeEmergencyHtml(
+                        request.unit || ""
+                    )}
+                    already fulfilled
+                    (${progress}%)
+
+                </small>
+
+            </div>
+
+
+
+            <!-- FOOTER -->
+
+            <div class="emergency-request-footer">
+
+                <div>
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span>
+
+                        ${escapeEmergencyHtml(
+                            request.priority
+                        )}
+                        priority request
+
+                    </span>
+
+                </div>
+
+
+                ${
+                    donorResponses.some(response =>
+                        String(response.emergencyRequest?._id || response.emergencyRequest) ===
+                        String(request._id)
+                    )
+                        ? `<span class="btn btn-secondary">Response submitted</span>`
+                        : `
+                    <button
+                        class="btn btn-danger respond-emergency-btn"
+                        data-request-id="${escapeEmergencyHtml(request._id)}"
+                    >
+                        Respond to Request
+                    </button>
+                    `
+                }
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+
+// ============================================================
+// RESPOND BUTTON
+// ============================================================
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const button =
+            event.target.closest(
+                ".respond-emergency-btn"
+            );
+
+
+        if (!button) {
+
+            return;
+
+        }
+
+
+        const requestId =
+            button.dataset.requestId;
+
+
+        const request =
+            emergencyRequests.find(
+                item =>
+                    item._id === requestId
+            );
+
+
+        if (!request) {
+
+            alert(
+                "Emergency request not found."
+            );
+
+            return;
+
+        }
+
+
+        const remaining = Math.max(
+            Number(request.quantityRequired) -
+            Number(request.quantityFulfilled || 0),
+            0
+        );
+        const quantityOffered = Number(
+            window.prompt(
+                `How much ${request.unit || "resource"} can you offer? Maximum: ${remaining}`,
+                String(remaining)
+            )
+        );
+
+        if (!quantityOffered) {
+            return;
+        }
+
+        const message = window.prompt(
+            "Add a message for the orphanage (optional):",
+            ""
+        );
+
+        button.disabled = true;
+
+        apiRequest(
+            `/emergency-responses/request/${encodeURIComponent(requestId)}`,
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    quantityOffered,
+                    message: message || ""
+                })
+            }
+        )
+            .then(response => {
+                if (response.data) {
+                    donorResponses.push(response.data);
+                }
+                renderEmergencyRequests();
+                window.alert("Your emergency response was submitted.");
+            })
+            .catch(error => {
+                console.error("Unable to submit emergency response:", error);
+                button.disabled = false;
+                window.alert(error.message || "Unable to submit your response.");
+            });
+
+    }
+);
+
+
+
+// ============================================================
+// FILTER EVENTS
+// ============================================================
+
+document
+    .getElementById(
+        "emergencyCategory"
+    )
+    ?.addEventListener(
+        "change",
+        renderEmergencyRequests
+    );
+
+
+document
+    .getElementById(
+        "emergencyDistance"
+    )
+    ?.addEventListener(
+        "change",
+        renderEmergencyRequests
+    );
+
+
+document
+    .getElementById(
+        "emergencyPriority"
+    )
+    ?.addEventListener(
+        "change",
+        renderEmergencyRequests
+    );
+
+
+
+// ============================================================
+// PAGE LOAD
+// ============================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        getDonorLocation();
+
+        loadEmergencyRequests();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

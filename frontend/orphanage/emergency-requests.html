@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Emergency Requests | OrphanConnect</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- OrphanConnect CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================================= -->
+<!-- NAVBAR -->
+<!-- ========================================================= -->
+
+<nav class="dashboard-navbar">
+
+    <div class="navbar-brand-area">
+
+        <a
+            href="../index.html"
+            class="brand-logo"
+        >
+
+            <i class="fa-solid fa-heart"></i>
+
+            OrphanConnect
+
+        </a>
+
+    </div>
+
+
+    <div class="navbar-right">
+
+        <span class="welcome-user">
+
+            <i class="fa-solid fa-building"></i>
+
+            <span id="navbarUserName">
+                Test Orphanage
+            </span>
+
+        </span>
+
+
+        <button
+            class="logout-btn"
+            id="logoutBtn"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ========================================================= -->
+<!-- MAIN LAYOUT -->
+<!-- ========================================================= -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <aside class="dashboard-sidebar">
+
+
+        <div class="sidebar-profile">
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-building"></i>
+
+            </div>
+
+
+            <h5 id="sidebarUserName">
+                Test Orphanage
+            </h5>
+
+
+            <span>
+                Orphanage
+            </span>
+
+        </div>
+
+
+
+        <div class="sidebar-menu">
+
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-gauge"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="requirements.html">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                Requirements
+
+            </a>
+
+
+            <a href="inventory.html">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+                Inventory
+
+            </a>
+
+
+            <a href="incoming-donations.html">
+
+                <i class="fa-solid fa-hand-holding-heart"></i>
+
+                Incoming Donations
+
+            </a>
+
+
+            <a
+                href="emergency-requests.html"
+                class="active"
+            >
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Emergency Requests
+
+            </a>
+
+
+            <a href="pickups.html">
+
+                <i class="fa-solid fa-truck"></i>
+
+                Pickups
+
+            </a>
+
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="page-header">
+
+
+            <div>
+
+                <h1>
+                    Emergency Requests
+                </h1>
+
+
+                <p>
+                    Create and monitor urgent resource requests
+                    that require immediate assistance.
+                </p>
+
+            </div>
+
+
+            <button
+                class="btn-primary"
+                id="createEmergencyBtn"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Emergency Request
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- EMERGENCY RESPONSE BANNER -->
+        <!-- ================================================= -->
+
+        <div class="emergency-banner">
+
+
+            <div class="emergency-banner-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Emergency Response Network
+                </h3>
+
+
+                <p>
+                    Emergency requests can be matched with
+                    nearby donors, orphanages and volunteers
+                    based on urgency, location and available
+                    resources.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- SUMMARY CARDS -->
+        <!-- ================================================= -->
+
+        <div class="incoming-summary">
+
+
+            <!-- ACTIVE -->
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Active Emergencies
+                    </span>
+
+
+                    <!-- IMPORTANT:
+                         Start with 0.
+                         JavaScript loads the real value. -->
+
+                    <h3 id="activeEmergencies">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CRITICAL -->
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Critical
+                    </span>
+
+
+                    <h3 id="criticalEmergencies">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AWAITING RESPONSE -->
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Awaiting Response
+                    </span>
+
+
+                    <h3 id="awaitingResponse">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RESOLVED -->
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Resolved
+                    </span>
+
+
+                    <h3 id="resolvedEmergencies">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- CREATE EMERGENCY REQUEST FORM -->
+        <!-- ================================================= -->
+
+        <section
+            class="dashboard-section emergency-form-section"
+            id="emergencyFormSection"
+            style="display:none;"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Create Emergency Request
+                    </h2>
+
+
+                    <p>
+                        Provide the details needed for urgent allocation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="emergencyRequestForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyCategory">
+
+                            Resource Category
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <select
+                            id="emergencyCategory"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Medical">
+                                Medical
+                            </option>
+
+                            <option value="Clothes">
+                                Clothes
+                            </option>
+
+                            <option value="Education">
+                                Education
+                            </option>
+
+                            <option value="Shelter">
+                                Shelter
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ITEM -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyItem">
+
+                            Required Resource
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="emergencyItem"
+                            placeholder="Example: First Aid Kits"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyQuantity">
+
+                            Required Quantity
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="emergencyQuantity"
+                            min="1"
+                            placeholder="Example: 20"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- UNIT -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyUnit">
+
+                            Unit
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <select
+                            id="emergencyUnit"
+                            required
+                        >
+
+                            <option value="">
+                                Select unit
+                            </option>
+
+                            <option value="kg">
+                                kg
+                            </option>
+
+                            <option value="units">
+                                Units
+                            </option>
+
+                            <option value="packets">
+                                Packets
+                            </option>
+
+                            <option value="boxes">
+                                Boxes
+                            </option>
+
+                            <option value="litres">
+                                Litres
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- PRIORITY -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyPriority">
+
+                            Priority
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <select
+                            id="emergencyPriority"
+                            required
+                        >
+
+                            <option value="">
+                                Select priority
+                            </option>
+
+                            <option value="Critical">
+                                Critical
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- REQUIRED BY -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyRequiredBy">
+
+                            Required By
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="datetime-local"
+                            id="emergencyRequiredBy"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- REASON -->
+
+                    <div class="form-group full-width">
+
+                        <label for="emergencyReason">
+
+                            Emergency Reason
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <textarea
+                            id="emergencyReason"
+                            rows="4"
+                            placeholder="Explain why this resource is urgently required..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyCity">
+
+                            City
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="emergencyCity"
+                            value="Coimbatore"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- STATE -->
+
+                    <div class="form-group">
+
+                        <label for="emergencyState">
+
+                            State
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="emergencyState"
+                            value="Tamil Nadu"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOCATION CONSENT -->
+
+                <div class="privacy-choice">
+
+                    <label>
+
+
+                        <input
+                            type="checkbox"
+                            id="emergencyLocationConsent"
+                            checked
+                        >
+
+
+                        <span>
+
+                            Allow OrphanConnect to use the
+                            orphanage location for emergency
+                            matching and nearby resource
+                            allocation.
+
+                        </span>
+
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+
+                    <button
+                        type="button"
+                        class="btn-outline"
+                        id="cancelEmergencyBtn"
+                    >
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Submit Emergency Request
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- EMERGENCY REQUEST RECORDS -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+                    <h2>
+                        Emergency Request Records
+                    </h2>
+
+
+                    <p>
+                        Track active and resolved emergency requests.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FILTERS -->
+
+            <div class="filter-row">
+
+
+                <!-- STATUS -->
+
+                <div class="filter-group">
+
+                    <label for="emergencyStatusFilter">
+                        Status
+                    </label>
+
+
+                    <select id="emergencyStatusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Awaiting Response">
+                            Awaiting Response
+                        </option>
+
+                        <option value="Matched">
+                            Matched
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PRIORITY -->
+
+                <div class="filter-group">
+
+                    <label for="emergencyPriorityFilter">
+                        Priority
+                    </label>
+
+
+                    <select id="emergencyPriorityFilter">
+
+                        <option value="all">
+                            All Priorities
+                        </option>
+
+                        <option value="Critical">
+                            Critical
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div class="filter-group">
+
+                    <label for="emergencyCategoryFilter">
+                        Category
+                    </label>
+
+
+                    <select id="emergencyCategoryFilter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Medical">
+                            Medical
+                        </option>
+
+                        <option value="Clothes">
+                            Clothes
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Shelter">
+                            Shelter
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- DYNAMIC REQUEST LIST -->
+            <!-- ================================================= -->
+
+            <div id="emergencyRequestList">
+
+                <!--
+                    Emergency requests are loaded dynamically
+                    from:
+
+                    GET /api/emergency-requests/my
+
+                    Therefore no hard-coded emergency cards
+                    are required here.
+                -->
+
+                <div
+                    class="text-center"
+                    id="emergencyLoading"
+                >
+
+                    Loading emergency requests...
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- HOW EMERGENCY MATCHING WORKS -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section">
+
+
+            <div class="info-card">
+
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+                        How Emergency Matching Works
+                    </h3>
+
+
+                    <p>
+
+                        OrphanConnect can prioritize emergency
+                        requests using multiple factors.
+
+                    </p>
+
+
+
+                    <div class="emergency-matching-grid">
+
+
+                        <!-- URGENCY -->
+
+                        <div>
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <strong>
+                                Urgency
+                            </strong>
+
+                            <span>
+                                Critical requests are processed first.
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- DISTANCE -->
+
+                        <div>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <strong>
+                                Distance
+                            </strong>
+
+                            <span>
+                                Nearby resources are considered.
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- AVAILABILITY -->
+
+                        <div>
+
+                            <i class="fa-solid fa-boxes-stacked"></i>
+
+                            <strong>
+                                Availability
+                            </strong>
+
+                            <span>
+                                Available donor and inventory
+                                resources are checked.
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- TIME -->
+
+                        <div>
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <strong>
+                                Time
+                            </strong>
+
+                            <span>
+                                Requests approaching their
+                                deadline receive higher priority.
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- PRIVACY -->
+        <!-- ================================================= -->
+
+        <div class="privacy-card">
+
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+
+            <div>
+
+
+                <h4>
+                    Emergency Location Privacy
+                </h4>
+
+
+                <p>
+
+                    Location information is used only for
+                    emergency matching and resource allocation.
+                    Donor identity remains protected according
+                    to their privacy preference.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+<script src="../js/api.js?v=2"></script>
+<script src="../js/auth.js"></script>
+
+<script src="../js/orphanage.js"></script>
+
+
+<!-- =========================================================
+     EMERGENCY RESPONSE MODAL
+========================================================= -->
+
+<div
+    id="emergencyResponseModal"
+    class="emergency-response-modal">
+
+    <div
+        class="emergency-response-overlay"
+        onclick="closeEmergencyResponseModal()">
+    </div>
+
+
+    <div class="emergency-response-dialog">
+
+        <div class="emergency-response-header">
+
+            <div>
+
+                <span class="emergency-response-label">
+                    Emergency Request
+                </span>
+
+                <h2 id="responseModalTitle">
+                    Donor Responses
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="emergency-response-close"
+                onclick="closeEmergencyResponseModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="responseRequestSummary"
+            class="response-request-summary">
+
+            Loading request details...
+
+        </div>
+
+
+        <div
+            id="emergencyResponsesList"
+            class="emergency-responses-list">
+
+            <div class="response-loading">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <p>
+                    Loading donor responses...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

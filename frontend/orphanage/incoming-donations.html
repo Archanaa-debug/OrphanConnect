@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Incoming Donations | OrphanConnect</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="dashboard-navbar">
+
+    <div class="navbar-brand-area">
+
+        <a href="../index.html" class="brand-logo">
+            <i class="fa-solid fa-heart"></i>
+            OrphanConnect
+        </a>
+
+    </div>
+
+    <div class="navbar-right">
+
+        <span class="welcome-user" id="organizationName">
+            <i class="fa-solid fa-building"></i>
+            Orphanage
+        </span>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-profile">
+
+            <div class="profile-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <h5 id="sidebarOrganizationName">
+                Orphanage
+            </h5>
+
+            <span>Orphanage</span>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-gauge"></i>
+                Dashboard
+            </a>
+
+            <a href="requirements.html">
+                <i class="fa-solid fa-list-check"></i>
+                Requirements
+            </a>
+
+            <a href="inventory.html">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </a>
+
+            <a href="incoming-donations.html" class="active">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                Incoming Donations
+            </a>
+
+            <a href="emergency-requests.html">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Emergency Requests
+            </a>
+
+            <a href="pickups.html">
+                <i class="fa-solid fa-truck"></i>
+                Pickups
+            </a>
+
+            <a href="../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="dashboard-main">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Incoming Donations</h1>
+
+                <p>
+                    Track donations matched to your requirements
+                    and monitor their delivery status.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <div class="incoming-summary">
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+
+                <div>
+                    <span>Total Incoming</span>
+                    <h3 id="totalIncoming">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <span>Awaiting Pickup</span>
+                    <h3 id="awaitingPickup">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <div>
+                    <span>In Transit</span>
+                    <h3 id="inTransit">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <span>Received</span>
+                    <h3 id="received">0</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Donation Records</h2>
+
+                    <p>
+                        View and manage incoming donations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <div class="filter-group">
+
+                    <label for="statusFilter">
+                        Status
+                    </label>
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Allocated">
+                            Allocated
+                        </option>
+
+                        <option value="Pickup Pending">
+                            Pickup Pending
+                        </option>
+
+                        <option value="In Transit">
+                            In Transit
+                        </option>
+
+                        <option value="Received">
+                            Received
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="categoryFilter">
+                        Category
+                    </label>
+
+                    <select id="categoryFilter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Books">
+                            Books
+                        </option>
+
+                        <option value="Clothes">
+                            Clothes
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Medical">
+                            Medical
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= LOADING ================= -->
+
+            <div
+                id="loadingMessage"
+                class="text-center py-5"
+            >
+
+                <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+
+                <p class="mt-3">
+                    Loading incoming donations...
+                </p>
+
+            </div>
+
+
+            <!-- ================= EMPTY ================= -->
+
+            <div
+                id="emptyMessage"
+                class="text-center py-5"
+                style="display:none;"
+            >
+
+                <i class="fa-solid fa-box-open fa-3x"></i>
+
+                <h4 class="mt-3">
+                    No Incoming Donations
+                </h4>
+
+                <p>
+                    No donations have been matched to this
+                    orphanage yet.
+                </p>
+
+            </div>
+
+
+            <!-- ================= DONATION LIST ================= -->
+
+            <div id="incomingDonationList"></div>
+
+        </section>
+
+
+        <!-- ================= LIFECYCLE INFO ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+
+                <div>
+
+                    <h3>Donation Lifecycle</h3>
+
+                    <p>
+                        Every donation follows a transparent lifecycle:
+                    </p>
+
+                    <div class="lifecycle-flow">
+
+                        <span>Submitted</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>Matching</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>Allocated</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>Pickup Scheduled</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>In Transit</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>Received</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <span>Completed</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRIVACY ================= -->
+
+        <div class="privacy-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <div>
+
+                <h4>Donor Privacy Protected</h4>
+
+                <p>
+                    Donor identity is kept private when the donor
+                    chooses anonymous contribution. Only the
+                    information required to safely process the
+                    donation is displayed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/orphanage.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const organizationName =
+        document.getElementById("organizationName");
+
+    const sidebarOrganizationName =
+        document.getElementById("sidebarOrganizationName");
+
+    const totalIncoming =
+        document.getElementById("totalIncoming");
+
+    const awaitingPickup =
+        document.getElementById("awaitingPickup");
+
+    const inTransit =
+        document.getElementById("inTransit");
+
+    const received =
+        document.getElementById("received");
+
+    const donationList =
+        document.getElementById("incomingDonationList");
+
+    const loadingMessage =
+        document.getElementById("loadingMessage");
+
+    const emptyMessage =
+        document.getElementById("emptyMessage");
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
+
+    let allDonations = [];
+
+
+    // ====================================
+    // CHECK LOGIN
+    // ====================================
+
+    const user = getCurrentUser();
+
+    if (!user) {
+
+        window.location.href = "../login.html";
+
+        return;
+
+    }
+
+
+    // ====================================
+    // CHECK ORPHANAGE ROLE
+    // ====================================
+
+    if (user.role !== "orphanage") {
+
+        alert(
+            "Only orphanages can access incoming donations."
+        );
+
+        window.location.href = `../${getDashboardPath(user.role)}`;
+
+        return;
+
+    }
+
+
+    // ====================================
+    // SHOW ORGANIZATION NAME
+    // ====================================
+
+    const name =
+        user.fullName ||
+        user.organizationName ||
+        "Orphanage";
+
+    organizationName.innerHTML = `
+        <i class="fa-solid fa-building"></i>
+        ${escapeHtml(name)}
+    `;
+
+    sidebarOrganizationName.textContent = name;
+
+
+    // ====================================
+    // LOAD DONATIONS
+    // ====================================
+
+    async function loadIncomingDonations() {
+
+        try {
+
+            loadingMessage.style.display = "block";
+
+            emptyMessage.style.display = "none";
+
+            donationList.innerHTML = "";
+
+
+            const response =
+                await apiRequest(
+                    "/donations/incoming"
+                );
+
+
+            allDonations =
+                response.data || [];
+
+
+            updateSummary(allDonations);
+
+            renderDonations();
+
+
+        } catch (error) {
+
+            console.error(
+                "Incoming donations error:",
+                error
+            );
+
+            donationList.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Unable to load incoming donations.
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+
+        } finally {
+
+            loadingMessage.style.display = "none";
+
+        }
+
+    }
+
+
+    // ====================================
+    // UPDATE SUMMARY
+    // ====================================
+
+    function updateSummary(donations) {
+
+        totalIncoming.textContent =
+            donations.length;
+
+
+        const awaiting =
+            donations.filter(donation =>
+                [
+                    "matched",
+                    "allocated",
+                    "pickup_assigned"
+                ].includes(
+                    donation.status
+                )
+            ).length;
+
+
+        const transit =
+            donations.filter(donation =>
+                donation.status === "picked_up"
+            ).length;
+
+
+        const completed =
+            donations.filter(donation =>
+                donation.status === "delivered"
+            ).length;
+
+
+        awaitingPickup.textContent =
+            awaiting;
+
+        inTransit.textContent =
+            transit;
+
+        received.textContent =
+            completed;
+
+    }
+
+
+    // ====================================
+    // RENDER DONATIONS
+    // ====================================
+
+    function renderDonations() {
+
+        const selectedStatus =
+            statusFilter.value;
+
+        const selectedCategory =
+            categoryFilter.value;
+
+
+        const filtered =
+            allDonations.filter(donation => {
+
+                const displayStatus =
+                    getDisplayStatus(
+                        donation.status
+                    );
+
+
+                const category =
+                    formatCategory(
+                        donation.category
+                    );
+
+
+                const statusMatch =
+                    selectedStatus === "all" ||
+                    displayStatus === selectedStatus;
+
+
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+
+                return (
+                    statusMatch &&
+                    categoryMatch
+                );
+
+            });
+
+
+        donationList.innerHTML = "";
+
+
+        if (filtered.length === 0) {
+
+            emptyMessage.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyMessage.style.display =
+            "none";
+
+
+        filtered.forEach(donation => {
+
+            donationList.insertAdjacentHTML(
+                "beforeend",
+                createDonationCard(donation)
+            );
+
+        });
+
+
+        attachCardEvents();
+
+    }
+
+
+    // ====================================
+    // CREATE DONATION CARD
+    // ====================================
+
+    function createDonationCard(donation) {
+
+        const status =
+            getDisplayStatus(
+                donation.status
+            );
+
+
+        const category =
+            formatCategory(
+                donation.category
+            );
+
+
+        const statusClass =
+            getStatusClass(
+                donation.status
+            );
+
+
+        const progress =
+            getProgress(
+                donation.status
+            );
+
+
+        const lifecycle =
+            getLifecycleText(
+                donation.status
+            );
+
+
+        const donorName =
+            donation.donor &&
+            donation.donor.shareIdentity
+                ? donation.donor.fullName
+                : "Private";
+
+
+        const quantity =
+            donation.quantity !== undefined
+                ? donation.quantity
+                : 0;
+
+
+        const unit =
+            getQuantityUnit(
+                donation.category
+            );
+
+
+        const donationId =
+            donation._id
+                ? donation._id.slice(-8).toUpperCase()
+                : "UNKNOWN";
+
+
+        const volunteer =
+            donation.volunteer
+                ? donation.volunteer.fullName
+                : "Not assigned";
+
+
+        return `
+
+            <div
+                class="incoming-donation-card"
+                data-status="${escapeHtml(status)}"
+                data-category="${escapeHtml(category)}"
+                data-donation-id="${escapeHtml(donation._id)}"
+            >
+
+                <div class="incoming-card-header">
+
+                    <div>
+
+                        <span class="donation-id">
+
+                            Donation #${escapeHtml(donationId)}
+
+                        </span>
+
+                        <h3>
+
+                            ${escapeHtml(
+                                donation.title ||
+                                "Donation"
+                            )}
+
+                        </h3>
+
+                    </div>
+
+
+                    <span
+                        class="donation-status ${statusClass}"
+                    >
+
+                        ${escapeHtml(status)}
+
+                    </span>
+
+                </div>
+
+
+                <div class="incoming-card-details">
+
+                    <div>
+
+                        <i class="fa-solid fa-tag"></i>
+
+                        <span>Category</span>
+
+                        <strong>
+                            ${escapeHtml(category)}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-box"></i>
+
+                        <span>Quantity</span>
+
+                        <strong>
+                            ${escapeHtml(
+                                quantity
+                            )}
+                            ${escapeHtml(unit)}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-user-secret"></i>
+
+                        <span>Donor</span>
+
+                        <strong>
+                            ${escapeHtml(donorName)}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-truck"></i>
+
+                        <span>Volunteer</span>
+
+                        <strong>
+                            ${escapeHtml(volunteer)}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="incoming-progress">
+
+                    <div class="progress-label">
+
+                        <span>
+                            Donation Lifecycle
+                        </span>
+
+                        <strong>
+                            ${escapeHtml(lifecycle)}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            style="width:${progress}%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="lifecycle-labels">
+
+                        <span>Submitted</span>
+
+                        <span>Matching</span>
+
+                        <span>Allocated</span>
+
+                        <span>Pickup</span>
+
+                        <span>Received</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="incoming-action">
+
+                    <button
+                        class="btn-outline"
+                        data-action="view"
+                        data-id="${escapeHtml(
+                            donation._id
+                        )}"
+                    >
+
+                        <i class="fa-solid fa-eye"></i>
+
+                        View Details
+
+                    </button>
+
+
+                    ${
+                        donation.status === "delivered"
+                        ?
+
+                        `
+                        <button
+                            class="btn-success"
+                            disabled
+                        >
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Received
+
+                        </button>
+                        `
+
+                        :
+
+                        `
+                        <button
+                            class="btn-primary"
+                            data-action="pickup"
+                            data-id="${escapeHtml(
+                                donation._id
+                            )}"
+                        >
+
+                            <i class="fa-solid fa-truck"></i>
+
+                            Track Pickup
+
+                        </button>
+                        `
+                    }
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // ====================================
+    // VIEW / TRACK BUTTONS
+    // ====================================
+
+    function attachCardEvents() {
+
+        document
+            .querySelectorAll(
+                "[data-action='view']"
+            )
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const id =
+                            button.dataset.id;
+
+                        showDonationDetails(id);
+
+                    }
+                );
+
+            });
+
+
+        document
+            .querySelectorAll(
+                "[data-action='pickup']"
+            )
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        window.location.href =
+                            "pickups.html";
+
+                    }
+                );
+
+            });
+
+    }
+
+
+    // ====================================
+    // DONATION DETAILS
+    // ====================================
+
+    function showDonationDetails(id) {
+
+        const donation =
+            allDonations.find(
+                item => item._id === id
+            );
+
+
+        if (!donation) {
+
+            return;
+
+        }
+
+
+        const donor =
+            donation.donor &&
+            donation.donor.shareIdentity
+                ? donation.donor.fullName
+                : "Private";
+
+
+        const volunteer =
+            donation.volunteer
+                ? donation.volunteer.fullName
+                : "Not assigned";
+
+
+        const category =
+            formatCategory(
+                donation.category
+            );
+
+
+        const status =
+            getDisplayStatus(
+                donation.status
+            );
+
+
+        alert(
+
+            "Donation Details\n\n" +
+
+            "Title: " +
+            (donation.title || "Donation") +
+
+            "\nCategory: " +
+            category +
+
+            "\nQuantity: " +
+            donation.quantity +
+
+            "\nStatus: " +
+            status +
+
+            "\nDonor: " +
+            donor +
+
+            "\nVolunteer: " +
+            volunteer +
+
+            "\nPickup City: " +
+            (
+                donation.pickupCity ||
+                "Not specified"
+            )
+
+        );
+
+    }
+
+
+    // ====================================
+    // STATUS CONVERSION
+    // ====================================
+
+    function getDisplayStatus(status) {
+
+        switch (status) {
+
+            case "matched":
+                return "Allocated";
+
+            case "allocated":
+                return "Allocated";
+
+            case "pickup_assigned":
+                return "Pickup Pending";
+
+            case "picked_up":
+                return "In Transit";
+
+            case "delivered":
+                return "Received";
+
+            case "cancelled":
+                return "Cancelled";
+
+            default:
+                return "Allocated";
+
+        }
+
+    }
+
+
+    // ====================================
+    // STATUS CSS CLASS
+    // ====================================
+
+    function getStatusClass(status) {
+
+        switch (status) {
+
+            case "picked_up":
+                return "status-transit";
+
+            case "delivered":
+                return "status-received";
+
+            case "pickup_assigned":
+                return "status-pending";
+
+            case "matched":
+            case "allocated":
+                return "status-pending";
+
+            default:
+                return "status-pending";
+
+        }
+
+    }
+
+
+    // ====================================
+    // PROGRESS
+    // ====================================
+
+    function getProgress(status) {
+
+        switch (status) {
+
+            case "matched":
+                return 35;
+
+            case "allocated":
+                return 45;
+
+            case "pickup_assigned":
+                return 60;
+
+            case "picked_up":
+                return 75;
+
+            case "delivered":
+                return 100;
+
+            default:
+                return 20;
+
+        }
+
+    }
+
+
+    // ====================================
+    // LIFECYCLE TEXT
+    // ====================================
+
+    function getLifecycleText(status) {
+
+        switch (status) {
+
+            case "matched":
+                return "Matching";
+
+            case "allocated":
+                return "Allocated";
+
+            case "pickup_assigned":
+                return "Pickup Scheduled";
+
+            case "picked_up":
+                return "In Transit";
+
+            case "delivered":
+                return "Received";
+
+            default:
+                return "Submitted";
+
+        }
+
+    }
+
+
+    // ====================================
+    // CATEGORY FORMAT
+    // ====================================
+
+    function formatCategory(category) {
+
+        if (!category) {
+
+            return "Other";
+
+        }
+
+
+        return category
+            .charAt(0)
+            .toUpperCase() +
+            category.slice(1);
+
+    }
+
+
+    // ====================================
+    // QUANTITY UNIT
+    // ====================================
+
+    function getQuantityUnit(category) {
+
+        switch (category) {
+
+            case "food":
+                return " units";
+
+            case "clothes":
+                return " units";
+
+            case "books":
+                return " units";
+
+            case "education":
+                return " units";
+
+            case "medical":
+                return " units";
+
+            default:
+                return " units";
+
+        }
+
+    }
+
+
+    // ====================================
+    // HTML ESCAPE
+    // ====================================
+
+    function escapeHtml(value) {
+
+        if (value === null ||
+            value === undefined) {
+
+            return "";
+
+        }
+
+
+        return String(value)
+
+            .replaceAll("&", "&amp;")
+
+            .replaceAll("<", "&lt;")
+
+            .replaceAll(">", "&gt;")
+
+            .replaceAll('"', "&quot;")
+
+            .replaceAll("'", "&#039;");
+
+    }
+
+
+    // ====================================
+    // FILTER EVENTS
+    // ====================================
+
+    statusFilter.addEventListener(
+        "change",
+        renderDonations
+    );
+
+
+    categoryFilter.addEventListener(
+        "change",
+        renderDonations
+    );
+
+
+    // ====================================
+    // LOAD PAGE
+    // ====================================
+
+    await loadIncomingDonations();
+
+});
+
+</script>
+
+</body>
+
+</html>

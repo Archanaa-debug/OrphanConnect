@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Make a Donation | OrphanConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/donor.css">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body class="dashboard-page">
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="dashboard-navbar">
+
+        <div class="container-fluid">
+
+            <a href="dashboard.html" class="dashboard-brand text-decoration-none">
+                <i class="fa-solid fa-hands-holding-heart"></i>
+                Orphan<span>Connect</span>
+            </a>
+
+            <div class="dashboard-user">
+
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="user-details">
+                    <strong id="donorName">Donor</strong>
+                    <span>Donor Account</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         LAYOUT
+    ====================================================== -->
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-menu">
+
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="donate.html" class="sidebar-link active">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span>Donate</span>
+                </a>
+
+                <a href="my-donations.html" class="sidebar-link">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>My Donations</span>
+                </a>
+
+                <a href="nearby-needs.html" class="sidebar-link">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Nearby Needs</span>
+                </a>
+
+                <a href="emergency-requests.html" class="sidebar-link">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Emergency Requests</span>
+                </a>
+
+                <a href="my-impact.html" class="sidebar-link">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>My Impact</span>
+                </a>
+
+                <a href="preferences.html" class="sidebar-link">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Preferences</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="sidebar-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN
+        ================================================== -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <div class="donation-page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        MAKE A DIFFERENCE
+                    </span>
+
+                    <h1>Make a Donation</h1>
+
+                    <p>
+                        Tell us what you would like to donate.
+                        OrphanConnect will identify suitable needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DONATION FORM
+            ================================================== -->
+
+            <div class="donation-layout">
+
+                <section class="donation-form-card">
+
+                    <form id="donationForm" novalidate>
+
+                        <!-- -------------------------------------
+                             STEP 1
+                        -------------------------------------- -->
+
+                        <div class="donation-step">
+
+                            <div class="step-heading">
+
+                                <div class="step-number">
+                                    1
+                                </div>
+
+                                <div>
+                                    <h2>Donation Category</h2>
+                                    <p>
+                                        What type of resource would
+                                        you like to donate?
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="donation-category-grid">
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="food"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-utensils"></i>
+                                        <strong>Food</strong>
+                                        <span>Rice, groceries, meals</span>
+                                    </div>
+
+                                </label>
+
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="clothes"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-shirt"></i>
+                                        <strong>Clothes</strong>
+                                        <span>New or usable clothing</span>
+                                    </div>
+
+                                </label>
+
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="books"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-book"></i>
+                                        <strong>Books</strong>
+                                        <span>Books and study materials</span>
+                                    </div>
+
+                                </label>
+
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="education"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                        <strong>Education</strong>
+                                        <span>Learning resources</span>
+                                    </div>
+
+                                </label>
+
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="medical"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-kit-medical"></i>
+                                        <strong>Medical</strong>
+                                        <span>Approved useful supplies</span>
+                                    </div>
+
+                                </label>
+
+
+                                <label class="donation-category">
+
+                                    <input
+                                        type="radio"
+                                        name="donationCategory"
+                                        value="other"
+                                    >
+
+                                    <div>
+                                        <i class="fa-solid fa-box"></i>
+                                        <strong>Other</strong>
+                                        <span>Other useful resources</span>
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                            <div
+                                id="categoryError"
+                                class="field-error"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- -------------------------------------
+                             STEP 2
+                        -------------------------------------- -->
+
+                        <div class="donation-step">
+
+                            <div class="step-heading">
+
+                                <div class="step-number">
+                                    2
+                                </div>
+
+                                <div>
+                                    <h2>Donation Details</h2>
+                                    <p>
+                                        Provide information about
+                                        the resource.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-3">
+
+                                <div class="col-md-8">
+
+                                    <label for="itemName">
+                                        Item / Resource Name
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="itemName"
+                                        name="itemName"
+                                        placeholder="Example: Rice"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-md-4">
+
+                                    <label for="quantity">
+                                        Quantity
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="quantity"
+                                        name="quantity"
+                                        min="1"
+                                        placeholder="Example: 25"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label for="unit">
+                                        Unit
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select id="unit" name="unit">
+
+                                        <option value="">
+                                            Select unit
+                                        </option>
+
+                                        <option value="kg">
+                                            Kilograms (kg)
+                                        </option>
+
+                                        <option value="units">
+                                            Units
+                                        </option>
+
+                                        <option value="packets">
+                                            Packets
+                                        </option>
+
+                                        <option value="boxes">
+                                            Boxes
+                                        </option>
+
+                                        <option value="sets">
+                                            Sets
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label for="condition">
+                                        Condition
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select
+                                        id="condition"
+                                        name="condition"
+                                    >
+
+                                        <option value="">
+                                            Select condition
+                                        </option>
+
+                                        <option value="new">
+                                            New
+                                        </option>
+
+                                        <option value="good">
+                                            Good / Usable
+                                        </option>
+
+                                        <option value="prepared">
+                                            Freshly Prepared
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <label for="description">
+                                        Description
+                                    </label>
+
+                                    <textarea
+                                        id="description"
+                                        name="description"
+                                        rows="4"
+                                        placeholder="Add useful details about your donation..."
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- -------------------------------------
+                             STEP 3
+                        -------------------------------------- -->
+
+                        <div class="donation-step">
+
+                            <div class="step-heading">
+
+                                <div class="step-number">
+                                    3
+                                </div>
+
+                                <div>
+                                    <h2>Collection Location</h2>
+                                    <p>
+                                        Tell us where the donation
+                                        can be collected.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-3">
+
+                                <div class="col-12">
+
+                                    <label for="collectionAddress">
+                                        Collection Address
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="collectionAddress"
+                                        name="collectionAddress"
+                                        placeholder="Enter collection address or area"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label for="collectionCity">
+                                        City
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="collectionCity"
+                                        name="collectionCity"
+                                        placeholder="Enter city"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label for="collectionState">
+                                        State
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="collectionState"
+                                        name="collectionState"
+                                        value="Tamil Nadu"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <button
+                                        type="button"
+                                        id="getDonationLocationBtn"
+                                        class="location-btn"
+                                    >
+                                        <i class="fa-solid fa-crosshairs"></i>
+                                        Use Current Location
+                                    </button>
+
+                                    <div
+                                        id="donationLocationMessage"
+                                        class="location-message"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <input
+                                type="hidden"
+                                id="donationLatitude"
+                                name="latitude"
+                            >
+
+                            <input
+                                type="hidden"
+                                id="donationLongitude"
+                                name="longitude"
+                            >
+
+                        </div>
+
+
+                        <!-- -------------------------------------
+                             STEP 4
+                        -------------------------------------- -->
+
+                        <div class="donation-step">
+
+                            <div class="step-heading">
+
+                                <div class="step-number">
+                                    4
+                                </div>
+
+                                <div>
+                                    <h2>Collection Preference</h2>
+                                    <p>
+                                        Tell us how the donation
+                                        should be collected.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="collection-options">
+
+                                <label class="collection-option">
+
+                                    <input
+                                        type="radio"
+                                        name="collectionPreference"
+                                        value="volunteer"
+                                    >
+
+                                    <div>
+
+                                        <i class="fa-solid fa-truck"></i>
+
+                                        <strong>
+                                            Volunteer Pickup
+                                        </strong>
+
+                                        <span>
+                                            A registered volunteer
+                                            collects the donation.
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+
+                                <label class="collection-option">
+
+                                    <input
+                                        type="radio"
+                                        name="collectionPreference"
+                                        value="self"
+                                    >
+
+                                    <div>
+
+                                        <i class="fa-solid fa-person-walking"></i>
+
+                                        <strong>
+                                            I Can Deliver
+                                        </strong>
+
+                                        <span>
+                                            I can deliver the donation
+                                            to the matched location.
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- -------------------------------------
+                             PRIVACY
+                        -------------------------------------- -->
+
+                        <div class="donation-privacy">
+
+                            <i class="fa-solid fa-user-shield"></i>
+
+                            <div>
+
+                                <strong>
+                                    Privacy by default
+                                </strong>
+
+                                <p>
+                                    Your identity will remain private
+                                    during the matching process unless
+                                    you explicitly choose to share it.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div
+                            id="donationMessage"
+                            class="form-message"
+                            role="alert"
+                        ></div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            type="submit"
+                            class="auth-submit donation-submit"
+                            id="donationSubmit"
+                        >
+
+                            <span>
+                                Submit Donation
+                            </span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- =================================================
+                     INFORMATION PANEL
+                ================================================== -->
+
+                <aside class="donation-info-card">
+
+                    <div class="donation-info-icon">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    </div>
+
+                    <span class="section-label">
+                        SMART MATCHING
+                    </span>
+
+                    <h2>
+                        What happens after you submit?
+                    </h2>
+
+
+                    <div class="donation-process">
+
+                        <div class="process-item">
+
+                            <div class="process-number">
+                                1
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Requirement Analysis
+                                </strong>
+
+                                <p>
+                                    The system checks current
+                                    orphanage requirements.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <div class="process-number">
+                                2
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Smart Matching
+                                </strong>
+
+                                <p>
+                                    Location, category, quantity
+                                    and urgency are considered.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <div class="process-number">
+                                3
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Allocation
+                                </strong>
+
+                                <p>
+                                    The donation can be allocated
+                                    to one or more suitable needs.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <div class="process-number">
+                                4
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Collection
+                                </strong>
+
+                                <p>
+                                    A pickup or delivery is arranged
+                                    after the match is accepted.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="donation-tip">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <p>
+                            Accurate quantity and location information
+                            helps the system find better matches.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+<script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/donor.js"></script>
+    <script src="../js/donation.js"></script>
+
+</body>
+
+</html>

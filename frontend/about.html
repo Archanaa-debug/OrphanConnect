@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | OrphanConnect</title>
+
+    <meta name="description"
+          content="Learn how OrphanConnect connects donors, orphanages and volunteers through intelligent donation matching.">
+
+    <link rel="manifest" href="manifest.json">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .about-hero {
+            background: linear-gradient(
+                135deg,
+                #f4efff 0%,
+                #ffffff 55%,
+                #f8f5ff 100%
+            );
+            padding: 90px 0;
+        }
+
+        .about-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: #f4efff;
+            color: #6c4ab6;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #24212b;
+        }
+
+        .about-hero h1 span {
+            color: #6c4ab6;
+        }
+
+        .about-hero p {
+            color: #6f6a78;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            color: #6c4ab6;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #24212b;
+            margin-top: 8px;
+        }
+
+        .section-text {
+            color: #6f6a78;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .about-card {
+            height: 100%;
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #ebe7f2;
+            border-radius: 18px;
+            transition: 0.25s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(108, 74, 182, 0.10);
+        }
+
+        .about-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #f4efff;
+            color: #6c4ab6;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .about-card h4 {
+            font-weight: 700;
+            color: #24212b;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #6f6a78;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .process-card {
+            position: relative;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .process-number {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #6c4ab6;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .process-card h5 {
+            font-weight: 700;
+            color: #24212b;
+        }
+
+        .process-card p {
+            color: #6f6a78;
+            line-height: 1.6;
+        }
+
+        .privacy-box {
+            background: #f4efff;
+            border-radius: 20px;
+            padding: 45px;
+        }
+
+        .privacy-box h3 {
+            font-weight: 800;
+            color: #24212b;
+        }
+
+        .privacy-box p {
+            color: #6f6a78;
+            line-height: 1.8;
+        }
+
+        .cta-section {
+            background: #6c4ab6;
+            padding: 70px 0;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+            font-size: 38px;
+        }
+
+        .cta-section p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 24px;
+            background: #ffffff;
+            color: #6c4ab6;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        .cta-btn:hover {
+            color: #4f328f;
+            background: #f8f5ff;
+        }
+
+        footer {
+            padding: 25px 0;
+            background: #24212b;
+            color: #ffffff;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.75;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 60px 0;
+            }
+
+            .about-hero h1 {
+                font-size: 38px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .privacy-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            <span style="color:#111;">Orphan</span><span style="color:#6c4ab6;">Connect</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-primary px-4" href="register.html">
+                        Get Started
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="about-hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <div class="about-badge">
+                    <i class="fa-solid fa-heart"></i>
+                    About OrphanConnect
+                </div>
+
+                <h1>
+                    Connecting
+                    <span>Resources</span>
+                    With Real Needs.
+                </h1>
+
+                <p class="mt-4">
+                    OrphanConnect is designed to connect donors, orphanages
+                    and volunteers through a structured donation coordination
+                    platform. The goal is to help resources reach the places
+                    where they are needed.
+                </p>
+
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+
+                    <a href="register.html" class="btn btn-primary px-4 py-2">
+                        Get Started
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="login.html"
+                       class="btn btn-outline-secondary px-4 py-2">
+                        Sign In
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHAT IS ORPHANCONNECT ================= -->
+
+<section class="about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="section-label">
+                    Our Purpose
+                </span>
+
+                <h2 class="section-title">
+                    Making Donations More Meaningful
+                </h2>
+
+                <p class="section-text mt-4">
+                    Donations can be more useful when they are connected
+                    with specific requirements. OrphanConnect provides a
+                    structured platform where donors can provide resources,
+                    orphanages can communicate their requirements, and
+                    volunteers can help coordinate collection and delivery.
+                </p>
+
+                <p class="section-text">
+                    The platform is designed around three important ideas:
+                    understanding what is needed, identifying suitable
+                    donation opportunities, and coordinating the movement
+                    of resources.
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="about-card">
+
+                            <div class="about-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+
+                            <h4>Donors</h4>
+
+                            <p>
+                                Donors can offer resources based on their
+                                preferences and available items.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="about-card">
+
+                            <div class="about-icon">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+
+                            <h4>Orphanages</h4>
+
+                            <p>
+                                Orphanages can publish requirements and
+                                manage incoming donations.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="about-card">
+
+                            <div class="about-icon">
+                                <i class="fa-solid fa-truck"></i>
+                            </div>
+
+                            <h4>Volunteers</h4>
+
+                            <p>
+                                Volunteers can coordinate pickups and
+                                deliveries between locations.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="about-card">
+
+                            <div class="about-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <h4>Location Aware</h4>
+
+                            <p>
+                                Location information can help coordinate
+                                nearby donation and collection opportunities.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="about-section" style="background:#faf9fc;">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                How It Works
+            </span>
+
+            <h2 class="section-title">
+                From Donation to Impact
+            </h2>
+
+            <p class="section-text mx-auto mt-3" style="max-width:700px;">
+                OrphanConnect organizes the donation journey into clear
+                steps for donors, orphanages and volunteers.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="process-card">
+
+                    <div class="process-number">1</div>
+
+                    <h5>Register</h5>
+
+                    <p>
+                        Create an account as a donor, orphanage or volunteer.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="process-card">
+
+                    <div class="process-number">2</div>
+
+                    <h5>Share Needs</h5>
+
+                    <p>
+                        Orphanages can communicate their current resource
+                        requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="process-card">
+
+                    <div class="process-number">3</div>
+
+                    <h5>Match</h5>
+
+                    <p>
+                        Suitable donation opportunities can be identified
+                        using requirement and location information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="process-card">
+
+                    <div class="process-number">4</div>
+
+                    <h5>Deliver</h5>
+
+                    <p>
+                        Volunteers can coordinate collection and delivery
+                        to the intended destination.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="about-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                Platform Principles
+            </span>
+
+            <h2 class="section-title">
+                Built Around Useful Coordination
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h4>Intelligent Matching</h4>
+
+                    <p>
+                        Donation opportunities can be matched with
+                        requirements based on relevant information such as
+                        category, quantity and location.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h4>Privacy First</h4>
+
+                    <p>
+                        The platform is designed so that donor identity can
+                        remain private by default when donations are matched.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <h4>Emergency Network</h4>
+
+                    <p>
+                        Urgent requirements can be represented separately
+                        so that available resources can be coordinated
+                        quickly.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+
+                    <h4>Location Aware</h4>
+
+                    <p>
+                        Location information can support nearby requirement
+                        discovery and collection coordination.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                    <h4>Pickup Coordination</h4>
+
+                    <p>
+                        Volunteer pickup information can help organize the
+                        movement of donated resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h4>Impact Tracking</h4>
+
+                    <p>
+                        Donors can view their contribution activity and
+                        understand their participation over time.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRIVACY ================= -->
+
+<section class="about-section" style="background:#faf9fc;">
+
+    <div class="container">
+
+        <div class="privacy-box">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-2 text-center">
+
+                    <div class="about-icon mx-auto"
+                         style="width:75px;height:75px;font-size:30px;">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-10">
+
+                    <h3>
+                        Privacy by Default
+                    </h3>
+
+                    <p class="mb-0 mt-3">
+                        OrphanConnect is designed with privacy in mind.
+                        Donor identity can remain private when a donation
+                        is matched, while authorized system operations can
+                        still access the information required for
+                        coordination.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-8">
+
+                <h2>
+                    Ready to Connect Resources With Needs?
+                </h2>
+
+                <p class="mt-3 mb-0">
+                    Join OrphanConnect as a donor, orphanage or volunteer
+                    and become part of the resource coordination network.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="register.html" class="cta-btn">
+                    Create an Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center
+                    flex-wrap gap-3">
+
+            <p>
+                © 2026 OrphanConnect. All rights reserved.
+            </p>
+
+            <div>
+                <a href="index.html"
+                   class="text-white text-decoration-none me-3">
+                    Home
+                </a>
+
+                <a href="about.html"
+                   class="text-white text-decoration-none me-3">
+                    About
+                </a>
+
+                <a href="login.html"
+                   class="text-white text-decoration-none">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

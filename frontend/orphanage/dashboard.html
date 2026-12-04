@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Orphanage Dashboard | OrphanConnect</title>
+
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- Project CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar navbar-expand-lg dashboard-navbar">
+
+    <div class="container-fluid">
+
+
+        <a
+            class="navbar-brand"
+            href="../index.html"
+        >
+
+            <i class="fa-solid fa-hand-holding-heart"></i>
+
+            OrphanConnect
+
+        </a>
+
+
+        <div class="navbar-user">
+
+            <span>
+
+                <i class="fa-solid fa-building"></i>
+
+                <span id="organizationName">
+                    Orphanage
+                </span>
+
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     DASHBOARD LAYOUT
+========================================================= -->
+
+<div class="dashboard-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="active"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="requirements.html">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <span>
+                    Requirements
+                </span>
+
+            </a>
+
+
+            <a href="inventory.html">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+                <span>
+                    Inventory
+                </span>
+
+            </a>
+
+
+            <a href="incoming-donations.html">
+
+                <i class="fa-solid fa-gift"></i>
+
+                <span>
+                    Incoming Donations
+                </span>
+
+            </a>
+
+
+            <a href="emergency-requests.html">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <span>
+                    Emergency Requests
+                </span>
+
+            </a>
+
+
+            <a href="pickups.html">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <span>
+                    Pickups
+                </span>
+
+            </a>
+
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="dashboard-main">
+
+        <section class="account-location-card" aria-labelledby="accountLocationHeading">
+            <div>
+                <h2 id="accountLocationHeading">Improve local matching</h2>
+                <p id="accountLocationMessage" aria-live="polite"></p>
+            </div>
+            <button type="button" id="updateAccountLocationBtn">
+                <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                Share or update location
+            </button>
+        </section>
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <div class="dashboard-page-header">
+
+
+            <div>
+
+                <h1>
+
+                    Welcome,
+                    <span id="welcomeOrganization">
+                        Orphanage
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    Manage your requirements,
+                    inventory, donations and
+                    emergency needs.
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="requirements.html"
+                class="btn btn-primary"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Requirement
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             DASHBOARD STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- Active Requirements -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Active Requirements
+                    </span>
+
+
+                    <h2 id="activeRequirements">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Incoming Donations -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-gift"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Incoming Donations
+                    </span>
+
+
+                    <h2 id="incomingDonations">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Inventory -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-boxes-stacked"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Inventory Items
+                    </span>
+
+
+                    <h2 id="inventoryItems">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Pending Pickups -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Pending Pickups
+                    </span>
+
+
+                    <h2 id="pendingPickups">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+
+                <h4>
+                    Quick Actions
+                </h4>
+
+
+                <p>
+                    Manage the most important
+                    activities from one place.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="quick-actions-grid">
+
+
+                <!-- Create Requirement -->
+
+                <a
+                    href="requirements.html"
+                    class="quick-action-card"
+                >
+
+
+                    <div class="quick-action-icon">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>
+                            Create Requirement
+                        </h5>
+
+
+                        <p>
+
+                            Tell donors what resources
+                            your organization needs.
+
+                        </p>
+
+                    </div>
+
+
+                </a>
+
+
+
+                <!-- Manage Inventory -->
+
+                <a
+                    href="inventory.html"
+                    class="quick-action-card"
+                >
+
+
+                    <div class="quick-action-icon">
+
+                        <i class="fa-solid fa-boxes-stacked"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>
+                            Manage Inventory
+                        </h5>
+
+
+                        <p>
+
+                            Track available resources
+                            and quantities.
+
+                        </p>
+
+                    </div>
+
+
+                </a>
+
+
+
+                <!-- View Donations -->
+
+                <a
+                    href="incoming-donations.html"
+                    class="quick-action-card"
+                >
+
+
+                    <div class="quick-action-icon">
+
+                        <i class="fa-solid fa-gift"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>
+                            View Donations
+                        </h5>
+
+
+                        <p>
+
+                            Review donations matched
+                            with your requirements.
+
+                        </p>
+
+                    </div>
+
+
+                </a>
+
+
+
+                <!-- Emergency Request -->
+
+                <a
+                    href="emergency-requests.html"
+                    class="quick-action-card"
+                >
+
+
+                    <div class="quick-action-icon emergency">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>
+                            Emergency Request
+                        </h5>
+
+
+                        <p>
+
+                            Create an urgent request
+                            for essential resources.
+
+                        </p>
+
+                    </div>
+
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CURRENT REQUIREMENTS
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+                    <h4>
+                        Current Requirements
+                    </h4>
+
+
+                    <p>
+                        Resources that still need
+                        to be fulfilled.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="requirements.html"
+                    class="section-link"
+                >
+
+                    View All
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="table-card">
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table dashboard-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Requirement
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Required
+                                </th>
+
+                                <th>
+                                    Remaining
+                                </th>
+
+                                <th>
+                                    Urgency
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody id="requirementsTableBody">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="text-center"
+                                >
+
+                                    Loading requirements...
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             RECENT INCOMING DONATIONS
+        ================================================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+                    <h4>
+                        Recent Incoming Donations
+                    </h4>
+
+
+                    <p>
+                        Latest donations matched
+                        with your organization.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="incoming-donations.html"
+                    class="section-link"
+                >
+
+                    View All
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="table-card">
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table dashboard-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Donation
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Quantity
+                                </th>
+
+                                <th>
+                                    Match
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody id="donationsTableBody">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="text-center"
+                                >
+
+                                    Loading donations...
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             EMERGENCY REQUEST
+        ================================================== -->
+
+        <section class="orphanage-emergency-card">
+
+
+            <div class="orphanage-emergency-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <div class="orphanage-emergency-content">
+
+
+                <h4>
+                    Emergency Request
+                </h4>
+
+
+                <p>
+
+                    If your organization has an
+                    urgent need for essential resources,
+                    create an emergency request so
+                    eligible donors can be notified.
+
+                </p>
+
+
+            </div>
+
+
+            <a
+                href="emergency-requests.html"
+                class="btn btn-danger"
+            >
+
+                Create Emergency Request
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRIVACY
+        ================================================== -->
+
+        <section class="privacy-card">
+
+
+            <div class="privacy-icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+
+            <div>
+
+
+                <h5>
+                    Organization Data & Privacy
+                </h5>
+
+
+                <p>
+
+                    OrphanConnect uses role-based
+                    access controls to ensure that
+                    organization information,
+                    requirements and donation records
+                    are accessible only to authorized
+                    users.
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     BOOTSTRAP
+========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- =========================================================
+     PROJECT JAVASCRIPT
+========================================================= -->
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/orphanage.js"></script>
+<script src="../js/location.js"></script>
+
+
+
+<!-- =========================================================
+     DASHBOARD DATA LOADER
+
+     This directly handles the dashboard so that the
+     dashboard does not depend only on orphanage.js.
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
+
+
+        console.log(
+            "OrphanConnect dashboard loader started"
+        );
+
+
+        // =====================================================
+        // GET CURRENT USER
+        // =====================================================
+
+        const user =
+            typeof getCurrentUser === "function"
+                ? getCurrentUser()
+                : null;
+
+
+        console.log(
+            "Dashboard user:",
+            user
+        );
+
+
+        if (!user) {
+
+            console.error(
+                "No logged-in user found."
+            );
+
+            window.location.href =
+                "../login.html";
+
+            return;
+        }
+
+
+        // =====================================================
+        // ROLE CHECK
+        // =====================================================
+
+        if (user.role !== "orphanage") {
+
+            console.error(
+                "User is not an orphanage."
+            );
+
+            window.location.href =
+                `../${getDashboardPath(user.role)}`;
+
+            return;
+        }
+
+
+        // =====================================================
+        // ORGANIZATION NAME
+        // =====================================================
+
+        const organizationName =
+            user.orphanageInfo?.organizationName ||
+            user.fullName ||
+            "Orphanage";
+
+
+        const organizationNameElement =
+            document.getElementById(
+                "organizationName"
+            );
+
+
+        const welcomeOrganizationElement =
+            document.getElementById(
+                "welcomeOrganization"
+            );
+
+
+        if (organizationNameElement) {
+
+            organizationNameElement.textContent =
+                organizationName;
+
+        }
+
+
+        if (welcomeOrganizationElement) {
+
+            welcomeOrganizationElement.textContent =
+                organizationName;
+
+        }
+
+
+        console.log(
+            "Organization:",
+            organizationName
+        );
+
+
+
+        // =====================================================
+        // ACTIVE REQUIREMENTS
+        // =====================================================
+
+        const activeRequirementsElement =
+            document.getElementById(
+                "activeRequirements"
+            );
+
+
+        const requirementsTableBody =
+            document.getElementById(
+                "requirementsTableBody"
+            );
+
+
+        try {
+
+            const response =
+                await apiRequest(
+                    "/requirements/my"
+                );
+
+
+            const requirements =
+                Array.isArray(response?.data)
+                    ? response.data
+                    : [];
+
+
+            console.log(
+                "Requirements:",
+                requirements
+            );
+
+
+            const activeRequirements =
+                requirements.filter(
+                    requirement =>
+                        requirement.status === "open" ||
+                        requirement.status ===
+                        "partially_fulfilled"
+                );
+
+
+            if (activeRequirementsElement) {
+
+                activeRequirementsElement.textContent =
+                    activeRequirements.length;
+
+            }
+
+
+
+            // =================================================
+            // REQUIREMENTS TABLE
+            // =================================================
+
+            if (requirementsTableBody) {
+
+
+                const latestRequirements =
+                    [...requirements]
+                        .sort(
+                            (a, b) =>
+                                new Date(
+                                    b.createdAt || 0
+                                ) -
+                                new Date(
+                                    a.createdAt || 0
+                                )
+                        )
+                        .slice(0, 5);
+
+
+                if (
+                    latestRequirements.length === 0
+                ) {
+
+                    requirementsTableBody.innerHTML = `
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="text-center"
+                            >
+                                No requirements found.
+                            </td>
+
+                        </tr>
+                    `;
+
+                } else {
+
+
+                    requirementsTableBody.innerHTML =
+                        latestRequirements
+                            .map(
+                                requirement => {
+
+
+                                    const required =
+                                        Number(
+                                            requirement.quantityRequired
+                                        ) || 0;
+
+
+                                    const fulfilled =
+                                        Number(
+                                            requirement.quantityFulfilled
+                                        ) || 0;
+
+
+                                    const remaining =
+                                        Math.max(
+                                            required -
+                                            fulfilled,
+                                            0
+                                        );
+
+
+                                    const priority =
+                                        requirement.priority ||
+                                        "normal";
+
+
+                                    const priorityText =
+                                        priority
+                                            .charAt(0)
+                                            .toUpperCase() +
+                                        priority.slice(1);
+
+
+                                    const title =
+                                        requirement.title ||
+                                        requirement.item ||
+                                        "Requirement";
+
+
+                                    const category =
+                                        requirement.category ||
+                                        "Other";
+
+
+                                    return `
+
+                                        <tr>
+
+                                            <td>
+
+                                                <strong>
+                                                    ${escapeHtmlDashboard(
+                                                        title
+                                                    )}
+                                                </strong>
+
+                                            </td>
+
+
+                                            <td>
+
+                                                ${escapeHtmlDashboard(
+                                                    category
+                                                )}
+
+                                            </td>
+
+
+                                            <td>
+                                                ${required}
+                                            </td>
+
+
+                                            <td>
+                                                ${remaining}
+                                            </td>
+
+
+                                            <td>
+
+                                                <span
+                                                    class="status-badge ${priority}"
+                                                >
+
+                                                    ${escapeHtmlDashboard(
+                                                        priorityText
+                                                    )}
+
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+
+                                    `;
+
+                                }
+                            )
+                            .join("");
+
+                }
+
+            }
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Dashboard requirements error:",
+                error
+            );
+
+
+            if (activeRequirementsElement) {
+
+                activeRequirementsElement.textContent =
+                    "0";
+
+            }
+
+
+            if (requirementsTableBody) {
+
+                requirementsTableBody.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center"
+                        >
+
+                            Unable to load requirements.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // =====================================================
+        // INCOMING DONATIONS
+        // =====================================================
+
+        const incomingDonationsElement =
+            document.getElementById(
+                "incomingDonations"
+            );
+
+
+        const donationsTableBody =
+            document.getElementById(
+                "donationsTableBody"
+            );
+
+
+        try {
+
+
+            const response =
+                await apiRequest(
+                    "/donations/incoming"
+                );
+
+
+            const donations =
+                Array.isArray(response?.data)
+                    ? response.data
+                    : [];
+
+
+            console.log(
+                "Incoming donations:",
+                donations
+            );
+
+
+            if (incomingDonationsElement) {
+
+                incomingDonationsElement.textContent =
+                    donations.length;
+
+            }
+
+
+
+            // =================================================
+            // DONATIONS TABLE
+            // =================================================
+
+            if (donationsTableBody) {
+
+
+                const latestDonations =
+                    [...donations]
+                        .sort(
+                            (a, b) =>
+                                new Date(
+                                    b.createdAt || 0
+                                ) -
+                                new Date(
+                                    a.createdAt || 0
+                                )
+                        )
+                        .slice(0, 5);
+
+
+                if (
+                    latestDonations.length === 0
+                ) {
+
+                    donationsTableBody.innerHTML = `
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="text-center"
+                            >
+
+                                No incoming donations found.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                } else {
+
+
+                    donationsTableBody.innerHTML =
+                        latestDonations
+                            .map(
+                                donation => {
+
+
+                                    const title =
+                                        donation.title ||
+                                        "Donation";
+
+
+                                    const category =
+                                        donation.category ||
+                                        "Other";
+
+
+                                    const quantity =
+                                        donation.quantity ||
+                                        0;
+
+
+                                    const status =
+                                        donation.status ||
+                                        "available";
+
+
+                                    const statusText =
+                                        status
+                                            .replace(
+                                                /_/g,
+                                                " "
+                                            )
+                                            .replace(
+                                                /\b\w/g,
+                                                letter =>
+                                                    letter.toUpperCase()
+                                            );
+
+
+                                    const match =
+                                        donation.matchedOrphanage
+                                            ? "Matched"
+                                            : "Pending";
+
+
+                                    return `
+
+                                        <tr>
+
+                                            <td>
+
+                                                <strong>
+                                                    ${escapeHtmlDashboard(
+                                                        title
+                                                    )}
+                                                </strong>
+
+                                            </td>
+
+
+                                            <td>
+
+                                                ${escapeHtmlDashboard(
+                                                    category
+                                                )}
+
+                                            </td>
+
+
+                                            <td>
+                                                ${quantity}
+                                            </td>
+
+
+                                            <td>
+                                                ${match}
+                                            </td>
+
+
+                                            <td>
+
+                                                <span
+                                                    class="status-badge"
+                                                >
+
+                                                    ${escapeHtmlDashboard(
+                                                        statusText
+                                                    )}
+
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+
+                                    `;
+
+                                }
+                            )
+                            .join("");
+
+                }
+
+            }
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Dashboard incoming donations error:",
+                error
+            );
+
+
+            if (incomingDonationsElement) {
+
+                incomingDonationsElement.textContent =
+                    "0";
+
+            }
+
+
+            if (donationsTableBody) {
+
+                donationsTableBody.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center"
+                        >
+
+                            Unable to load incoming donations.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // =====================================================
+        // INVENTORY ITEMS
+        // =====================================================
+
+        const inventoryItemsElement =
+            document.getElementById(
+                "inventoryItems"
+            );
+
+
+        try {
+
+
+            const response =
+                await apiRequest(
+                    "/inventory/my"
+                );
+
+
+            const inventory =
+                Array.isArray(response?.data)
+                    ? response.data
+                    : [];
+
+
+            console.log(
+                "Inventory:",
+                inventory
+            );
+
+
+            if (inventoryItemsElement) {
+
+                inventoryItemsElement.textContent =
+                    inventory.length;
+
+            }
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Dashboard inventory error:",
+                error
+            );
+
+
+            if (inventoryItemsElement) {
+
+                inventoryItemsElement.textContent =
+                    "0";
+
+            }
+
+        }
+
+
+
+        // =====================================================
+        // PENDING PICKUPS
+        // =====================================================
+
+        const pendingPickupsElement =
+            document.getElementById(
+                "pendingPickups"
+            );
+
+
+        try {
+
+            const response =
+                await apiRequest(
+                    "/pickups/orphanage"
+                );
+
+
+            const pickups =
+                Array.isArray(response?.data)
+                    ? response.data
+                    : [];
+
+
+            console.log(
+                "Orphanage pickups:",
+                pickups
+            );
+
+
+            /*
+             * These pickup statuses are considered
+             * active/pending for the dashboard.
+             *
+             * pending     -> pickup waiting to be handled
+             * assigned    -> volunteer assigned
+             * in_transit  -> donation currently moving
+             */
+
+            const pendingPickups =
+                pickups.filter(
+                    pickup =>
+                        [
+                            "pending",
+                            "assigned",
+                            "in_transit"
+                        ].includes(
+                            pickup.status
+                        )
+                );
+
+
+            if (pendingPickupsElement) {
+
+                pendingPickupsElement.textContent =
+                    pendingPickups.length;
+
+            }
+
+
+            console.log(
+                "Pending pickups count:",
+                pendingPickups.length
+            );
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Dashboard pickups error:",
+                error
+            );
+
+
+            if (pendingPickupsElement) {
+
+                pendingPickupsElement.textContent =
+                    "0";
+
+            }
+
+        }
+
+
+
+        console.log(
+            "Dashboard loading completed."
+        );
+
+    }
+);
+
+
+
+// =============================================================
+// SAFE HTML ESCAPE
+// =============================================================
+
+function escapeHtmlDashboard(value) {
+
+    return String(value ?? "")
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
